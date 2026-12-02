@@ -1,4 +1,49 @@
-# AGENTS.md
+# AGENTS.md — DiscreteMaths
+
+> 全局规范见 `.agents/AGENTS.md`。开工前先读它，再读本文件。
+
+## 这个仓库是什么
+
+离散数学学习空间：以真实英文考卷为起点构建的渐进式学习站点，含交互实验与英文证明示范，由 Cloudflare Workers 以静态资源发布。
+
+## 命令
+
+- 安装：`npm ci`
+- 开发：`npm run dev`
+- 构建：`npm run build`
+- 测试：`npm test`
+- 同步导读：`npm run sync:guides`
+- 发布：`npm run deploy`（wrangler）
+
+## 目录
+
+| 目录 | 装什么 | 生命周期 |
+|---|---|---|
+| `Counting/`、`Graph/`、`Logic-and-Proof/`、`Relation/` | 各章内容与练习 | 长期 |
+| `docs/` | 站点文档 | 长期 |
+| `src/` | 站点源码 | 长期 |
+| `tests/` | 内容与工具测试 | 长期 |
+| `scripts/` | 导读同步脚本 | 长期 |
+| `dist/`、`node_modules/` | 构建产物与依赖 | gitignore，可重建 |
+
+## 文档地图
+
+- 站点说明与目录结构：`README.md`
+- 期末复习：`FinalReviewNotes.pdf`
+
+## 本地硬约束
+
+- 改动内容后跑 `npm test` 与 `npm run build`。
+- 发布走 wrangler，需本人授权。
+
+## 谁能授权
+
+- 站点发布：本人。
+- 改仓库可见性：本人。
+
+---
+
+# 原有开发规范
 
 给专业 Agent 的开发规范。本文件约束所有由 AI Agent 执行的项目开发、整理、修复、文档和交付工作。
 
