@@ -5,11 +5,12 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 
-test('vite.config.js registers home, logic, and relation MPA entrypoints', () => {
+test('vite.config.js registers home, logic, relation, and final MPA entrypoints', () => {
   const cfg = fs.readFileSync(path.join(ROOT, 'vite.config.js'), 'utf8');
   assert.match(cfg, /home:\s*resolve\(__dirname,\s*'index\.html'\)/);
   assert.match(cfg, /logic:\s*resolve\(__dirname,\s*'Logic-and-Proof\/index\.html'\)/);
   assert.match(cfg, /relation:\s*resolve\(__dirname,\s*'Relation\/index\.html'\)/);
+  assert.match(cfg, /final:\s*resolve\(__dirname,\s*'Final\/index\.html'\)/);
 });
 
 test('src/Home.jsx orders Logic -> Relation (ready: true) -> Counting -> Graph', () => {

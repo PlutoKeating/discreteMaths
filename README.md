@@ -2,6 +2,8 @@
 
 以真实纯英文考卷（Midterm Test 01 / Test 02）为第一性原理构建的渐进式离散数学学习站点。每一门课都从零基础读者能懂的具体小问题出发，顺着攻克考卷真题的脉络水到渠成引出概念、交互实验与英文证明落笔示范，由 Cloudflare Workers 以静态资源形式发布。
 
+期末冲刺站 `/Final/` 是面向应试的另一条线：按 Logic、Set / Function / Relation、Counting、Graph 四个模块整理 29 张考点卡，每张卡固定五段（这是什么、怎么考、解法模板、例题与英文标准答案、扣分点）。
+
 ## 目录结构
 
 ```
@@ -17,6 +19,8 @@
 │       ├── GlossaryView.jsx   # 术语检索视图（支持一键跳回正文首次讲解处）
 │       ├── Markdown.jsx       # react-markdown + GFM + KaTeX + 原生 HTML + Mermaid
 │       ├── Mermaid.jsx        # Mermaid 图表渲染
+│       ├── GraphFigure.jsx    # ```graph 代码块渲染：图论的图、关系有向图、Hasse 图、函数箭头图（SVG）
+│       ├── graphSpec.js       # graph 描述语言的解析与布局（顶点坐标、五种边、自环、着色）
 │       ├── Term.jsx           # 英文术语轻虚线点击释义气泡
 │       └── markdownPreprocess.js # 术语自动识别与高亮预处理
 ├── Logic-and-Proof/           # 课程 01：逻辑与证明（以 Test 01 · 60 分为主线，4 幕 7 问，已开放）
@@ -37,10 +41,14 @@
 │   ├── Midterm-Review-Guide.md # 由 sync:guides 生成的纯 Markdown 渐进式离线同步讲义
 │   ├── Midterm-Test-02.md     # 期中试卷 Test 02 原始转录（76 分，含手写附注）
 │   └── Slides-2in1/、Tutorials/ # 课程 PDF（已 gitignore）
-├── Counting/ Graph/           # 后续课程资料目录（网页待建）
+├── Final/                     # 期末冲刺站（部署路径 /Final/，覆盖四个模块全部考点）
+│   ├── index.html
+│   ├── cards/*.md             # 考点卡正文，文件名即卡片 id（l1–l5、r1–r8、c1–c6、g1–g8、k1–k2）
+│   └── src/                   # manifest.js（模块、卡片、考频等级）、App.jsx（全课地图 + 卡片阅读器，本机记录已掌握进度）、main.jsx
+├── Counting/ Graph/           # 计数与图论的课件、Tutorial PDF（已 gitignore；内容讲解在 Final/ 的 C、G 两组卡片）
 ├── Course-Info/               # 课程介绍 PDF（Course-Introduction.pdf，已 gitignore）
 ├── scripts/sync-guides.mjs    # 从课程源码同步生成两份离线 Midterm-Review-Guide.md
-├── tests/*.test.mjs           # Node 原生测试（数学引擎、去术语堆砌检查、存储隔离、SSR 公式/粗体渲染校验）
+├── tests/*.test.mjs           # Node 原生测试（数学引擎、去术语堆砌检查、存储隔离、SSR 公式/粗体渲染校验、期末卡片结构与 graph 图示解析）
 ├── vite.config.js             # 多页面入口注册
 ├── wrangler.jsonc             # Cloudflare Workers 静态资源配置（托管 dist/）
 └── package.json
@@ -50,7 +58,7 @@
 
 ```bash
 npm install
-npm run dev          # 本地开发：/ 、 /Logic-and-Proof/ 与 /Relation/
+npm run dev          # 本地开发：/ 、 /Logic-and-Proof/ 、 /Relation/ 与 /Final/
 npm run sync:guides  # 同步生成两门课的离线纯 Markdown 讲义
 npm test             # 运行全部单元测试、教学叙事与 KaTeX/SSR 渲染检查
 npm run build        # 构建静态产物至 dist/
@@ -66,3 +74,10 @@ npm run preview      # 本地预览生产构建产物
 1. 在章节目录创建 `chapters/opening.md`、`chapters/s01.md`… 及 `src/courseData.js`（遵循「具体情境切入 → 对话式追问 → 水到渠成首次定名 → 内嵌预测实验 → 考场英文落笔框 → 折叠分级练习/选读」结构），并在 `App.jsx` 挂载 `<CourseReader />`。
 2. 在 `vite.config.js` 注册入口，在 `src/Home.jsx` 标记 `ready: true`。
 3. 运行 `npm run sync:guides && npm test && npm run build` 确保离线讲义、公式块独立成行及 SSR 渲染零错误。
+
+## 新增或修改一张期末考点卡
+
+1. 在 `Final/src/manifest.js` 对应模块的 `cards` 里登记 `id`、考频等级 `level`（3 必考、2 常考、1 了解）、标题与副标题。
+2. 新建 `Final/cards/<id>.md`：以 `> **一句话**：…` 开头，随后依次是 `## 1. 这是什么`、`## 2. 怎么考`、`## 3. 解法模板`、`## 4. 例题`、`## 5. 扣分点` 五个固定小节；每道例题用 `### 例 N · 来源` 加一个折叠的 `<details><summary>标准答案</summary>`（`<summary>` 后、`</details>` 前各空一行）。速查组（k 开头）不受五段结构约束。
+3. 需要画图时写 ```` ```graph ```` 代码块：`nodes: a(0,0) b(80,0)[显示文字]#1`、`edges: a-b a>b a=b a..b a@ a-b:标签`、`text: x,y 文字`、`caption: 图注`。
+4. 运行 `npm test && npm run build`。

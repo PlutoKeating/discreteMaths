@@ -54,6 +54,15 @@ export default function Home() {
         </p>
       </header>
 
+      <a className="final-banner" href="/Final/">
+        <span>
+          <span className="final-banner-tag">期末冲刺</span>
+          <strong>四个模块、29 张考点卡：每类题怎么考、固定解法、英文标准答案、扣分点</strong>
+          <span className="final-banner-sub">Logic 考证明 · Set / Function / Relation 考证明与画图 · Counting 考隔板法与递推 · Graph 不考证明</span>
+        </span>
+        <span className="course-card-cta">进入期末冲刺 ↗</span>
+      </a>
+
       <div className="home-grid">
         {CHAPTERS.map((c) => (
           <a

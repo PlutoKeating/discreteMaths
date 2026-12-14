@@ -94,6 +94,7 @@ test('all progressive chapter and exam Markdown files obey standalone $$, HTML c
     ['Logic-and-Proof/content', LOGIC_PATTERNS],
     ['Relation/chapters', REL_PATTERNS],
     ['Relation/content', REL_PATTERNS],
+    ['Final/cards', []],
   ];
   for (const [dir, patterns] of dirs) {
     const absDir = path.join(ROOT, dir);
