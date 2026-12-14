@@ -66,7 +66,7 @@ export const MODULES = [
     signal: '期末提示写明 No proof：考判断、计算、画图、构造，理由一两句话说清即可。',
     cards: [
       { id: 'g1', level: 3, title: '图的类型、度数与握手定理', sub: '五类图、度序列、能不能画出来' },
-      { id: 'g2', level: 3, title: '特殊图与二部图', sub: 'Kₙ、Cₙ、Wₙ、Qₙ、K_{m,n}、补图、树' },
+      { id: 'g2', level: 3, title: '特殊图与二部图', sub: 'Kₙ、Cₙ、Wₙ、Qₙ、完全二部图、补图、树' },
       { id: 'g3', level: 2, title: '路径、回路与连通性', sub: 'path、simple、circuit、连通分量、强弱连通' },
       { id: 'g4', level: 3, title: '图同构', sub: '不同构找不变量，同构写出对应 f' },
       { id: 'g5', level: 3, title: '欧拉通路与欧拉回路', sub: '数奇度顶点，再把回路走出来' },

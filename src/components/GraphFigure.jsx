@@ -2,6 +2,8 @@ import React, { useId, useMemo } from 'react';
 import { parseGraphSpec, layoutGraph, nodeHalfWidth } from './graphSpec.js';
 
 const NODE_H = 13;
+// 窄屏上图最多缩到这个比例，再窄就让图框横向滚动，保证顶点标签看得清。
+const MIN_SCALE = 0.75;
 
 // 把线段两端各缩进到顶点边框外，箭头才不会被顶点盖住。
 function trim(from, to, rFrom, rTo) {
@@ -51,7 +53,7 @@ function Label({ text }) {
   return (
     <>
       {m[1]}
-      <tspan dy="3.5" fontSize="8.5">{m[2]}</tspan>
+      <tspan dy="3.5" fontSize="9.5">{m[2]}</tspan>
     </>
   );
 }
@@ -73,7 +75,8 @@ export default function GraphFigure({ source }) {
 
   return (
     <figure className="graph-fig">
-      <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} width={vw} role="img" aria-label={spec.caption || '图示'}>
+      <div className="graph-scroll">
+      <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} width={vw} style={{ minWidth: Math.round(vw * MIN_SCALE) }} role="img" aria-label={spec.caption || '图示'}>
         <defs>
           <marker id={markerId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 1 L10 5 L0 9 z" className="graph-arrow" />
@@ -130,6 +133,7 @@ export default function GraphFigure({ source }) {
           </text>
         ))}
       </svg>
+      </div>
       {spec.caption && <figcaption>{spec.caption}</figcaption>}
     </figure>
   );

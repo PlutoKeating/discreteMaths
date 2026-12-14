@@ -23,20 +23,24 @@ const CHAPTERS = [
   {
     num: '03',
     href: '/Counting/',
+    link: '/Final/#/c1',
     title: '计数与递推：不把所有方案一个个列出来，怎么算准到底有多少种？',
-    examScope: '覆盖 Ch6 & Ch8 · Counting & Recurrence Relations',
-    ready: false,
-    desc: '从排列组合、鸽巢原理到递推关系与生成函数。正在按考卷主线整理中。',
-    cta: '整理中',
+    examScope: '覆盖 Ch6.1–6.3, 6.5, 8.1 · 期末考隔板法与递推',
+    ready: true,
+    tag: '期末卡片',
+    desc: '乘法与加法原理、排列组合、隔板法、物体入盒、鸽巢原理、递推关系建模，共 6 张考点卡，收在期末冲刺站里。',
+    cta: '看计数 6 张卡 ↗',
   },
   {
     num: '04',
     href: '/Graph/',
+    link: '/Final/#/g1',
     title: '图论：只关心谁和谁相连时，怎样判断连通、同构、一笔画与最少染色？',
-    examScope: '覆盖 Ch10 · Graphs, Connectivity, Euler/Hamilton, Planar & Coloring',
-    ready: false,
-    desc: '从度数握手定理、图同构不变量到欧拉/哈密顿通路、平面图欧拉公式与着色。正在按考卷主线整理中。',
-    cta: '整理中',
+    examScope: '覆盖 Ch10.1–10.5, 10.7, 10.8 · 期末不考证明',
+    ready: true,
+    tag: '期末卡片',
+    desc: '握手定理、特殊图与二部图、连通性、同构、欧拉与哈密顿回路、平面图、着色，共 8 张考点卡，收在期末冲刺站里。',
+    cta: '看图论 8 张卡 ↗',
   },
 ];
 
@@ -67,14 +71,14 @@ export default function Home() {
         {CHAPTERS.map((c) => (
           <a
             key={c.href}
-            href={c.ready ? c.href : undefined}
+            href={c.ready ? c.link || c.href : undefined}
             aria-disabled={!c.ready}
             className={'course-card ' + (c.ready ? 'ready' : 'pending')}
           >
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="course-card-num">课程 {c.num}</span>
-                <span className={'tag ' + (c.ready ? 'ok' : '')}>{c.ready ? '已开放' : '整理中'}</span>
+                <span className={'tag ' + (c.ready ? 'ok' : '')}>{c.tag || (c.ready ? '已开放' : '整理中')}</span>
               </div>
               <h2 className="course-card-question">{c.title}</h2>
               <p className="course-card-desc">{c.desc}</p>

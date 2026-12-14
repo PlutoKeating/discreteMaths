@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
@@ -45,8 +45,32 @@ function makeComponents(lookup) {
 export default function Markdown({ source, glossary }) {
   const text = useMemo(() => preprocess(source, glossary?.patterns), [source, glossary]);
   const components = useMemo(() => makeComponents(glossary?.lookup), [glossary]);
+  const rootRef = useRef(null);
+
+  // 行内公式比所在行还宽时才加 katex-wide（可横滑），其余保持正常的行内排版。
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    const mark = () => {
+      root.querySelectorAll('.katex').forEach((k) => {
+        if (k.closest('.katex-display')) return;
+        k.classList.remove('katex-wide');
+        const host = k.closest('td, th, li, p, summary, blockquote, div');
+        const room = host ? host.clientWidth : 0;
+        if (room > 0 && k.getBoundingClientRect().width > room + 1) k.classList.add('katex-wide');
+      });
+    };
+    mark();
+    window.addEventListener('resize', mark);
+    root.addEventListener('toggle', mark, true);
+    return () => {
+      window.removeEventListener('resize', mark);
+      root.removeEventListener('toggle', mark, true);
+    };
+  }, [text]);
+
   return (
-    <div className="md">
+    <div className="md" ref={rootRef}>
       <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeRaw, [rehypeKatex, katexOptions]]} components={components}>
         {text}
       </ReactMarkdown>

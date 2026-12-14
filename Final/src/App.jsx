@@ -3,7 +3,17 @@ import Markdown from '../../src/components/Markdown.jsx';
 import { MODULES, ALL_CARDS, LEVELS, STORAGE_KEY } from './manifest.js';
 
 const SOURCES = import.meta.glob('../cards/*.md', { query: '?raw', import: 'default', eager: true });
-const sourceOf = (id) => SOURCES[`../cards/${id}.md`] || '';
+// 题干引用块里以 a)、(b)、(ii)、(1) 开头的小问各占一行：在上一行末尾补 Markdown 硬换行。
+const breakSubparts = (md) => md.replace(/\n> (?=\(?(?:[a-z]|[ivx]{1,4}|\d{1,2})\)\s)/g, '  \n> ');
+// 短的行内公式与紧跟其后的标点粘成一组，避免标点被换到下一行行首。代码块（含 graph）原样保留。
+const glueMathPunct = (md) =>
+  md
+    .split(/(```[\s\S]*?```)/)
+    .map((part, i) =>
+      i % 2 ? part : part.replace(/(?<![\\$])(\$[^$\n]{1,30}(?<!\\)\$)([，。、；：）」！？,.;:)]+)/g, '<span class="nb">$1$2</span>')
+    )
+    .join('');
+const sourceOf = (id) => glueMathPunct(breakSubparts(SOURCES[`../cards/${id}.md`] || ''));
 
 function loadDone() {
   try {
@@ -127,7 +137,10 @@ function CardView({ card, done, toggleDone }) {
   const next = ALL_CARDS[index + 1];
   const source = sourceOf(card.id);
 
-  useEffect(() => setMenuOpen(false), [card.id]);
+  useEffect(() => {
+    setMenuOpen(false);
+    document.querySelector('.final-side .final-card-link.current')?.scrollIntoView({ block: 'nearest' });
+  }, [card.id]);
 
   return (
     <>
@@ -158,7 +171,7 @@ function CardView({ card, done, toggleDone }) {
           </div>
 
           <article className="final-article">
-            {source ? <Markdown source={source} /> : <p className="final-empty">这张卡还在整理中。</p>}
+            {source ? <Markdown key={card.id} source={source} /> : <p className="final-empty">这张卡还在整理中。</p>}
           </article>
 
           <div className="final-foot">
