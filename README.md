@@ -38,6 +38,7 @@
 │   ├── Midterm-Test-02.md     # 期中试卷 Test 02 原始转录（76 分，含手写附注）
 │   └── Slides-2in1/、Tutorials/ # 课程 PDF（已 gitignore）
 ├── Counting/ Graph/           # 后续课程资料目录（网页待建）
+├── Course-Info/               # 课程介绍 PDF（Course-Introduction.pdf，已 gitignore）
 ├── scripts/sync-guides.mjs    # 从课程源码同步生成两份离线 Midterm-Review-Guide.md
 ├── tests/*.test.mjs           # Node 原生测试（数学引擎、去术语堆砌检查、存储隔离、SSR 公式/粗体渲染校验）
 ├── vite.config.js             # 多页面入口注册
