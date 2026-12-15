@@ -28,22 +28,22 @@ function LogicHeroVisual() {
       </g>
       <g fontFamily="var(--font-reading)">
         <rect x="28" y="152" width="144" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.5" />
-        <text x="100" y="177" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="650">
+        <text x="100" y="177" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="500">
           真假契约 p → q
         </text>
 
         <rect x="28" y="92" width="144" height="40" rx="8" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-        <text x="100" y="117" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="600">
+        <text x="100" y="117" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="500">
           无表等价变形 (Q2)
         </text>
 
         <rect x="202" y="92" width="188" height="40" rx="8" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-        <text x="296" y="117" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="600">
+        <text x="296" y="117" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="500">
           量词先后手 (Q1a·Q4)
         </text>
 
         <rect x="202" y="34" width="188" height="40" rx="8" fill="var(--paper)" stroke="var(--warm)" strokeWidth="1.5" />
-        <text x="296" y="59" textAnchor="middle" fill="var(--warm)" fontSize="12.5" fontWeight="650">
+        <text x="296" y="59" textAnchor="middle" fill="var(--warm)" fontSize="12.5" fontWeight="500">
           推理与证明 (Q1b·Q5·Q6)
         </text>
 

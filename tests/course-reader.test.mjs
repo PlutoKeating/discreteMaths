@@ -103,6 +103,9 @@ test('CourseReader component and calm Causally tokens exist', () => {
   assert.match(readerSrc, /export default function CourseReader/);
 
   const css = fs.readFileSync(path.join(ROOT, 'src/styles.css'), 'utf8');
-  assert.match(css, /#f6f5f0/i);
-  assert.match(css, /#24634d/i);
+  // Causally design system tokens: warm off-white ground, single dark action colour, no legacy green.
+  assert.match(css, /--bg:\s*rgb\(245,\s*244,\s*239\)/);
+  assert.match(css, /--cta:\s*rgb\(55,\s*55,\s*55\)/);
+  assert.doesNotMatch(css, /#24634d/i);
+  assert.doesNotMatch(css, /prefers-color-scheme:\s*dark/);
 });

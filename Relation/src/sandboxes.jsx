@@ -168,7 +168,7 @@ export function FunctionMapperLab({ defaultMode = 'restrict' }) {
                   return (
                     <g>
                       <line x1="30" y1={py} x2="390" y2={py} stroke={lineColor} strokeWidth="2" strokeDasharray="6 4" />
-                      <text x="36" y={py - 6} fill={lineColor} fontSize="12" className="d-mono" fontWeight="700">
+                      <text x="36" y={py - 6} fill={lineColor} fontSize="12" className="d-mono" fontWeight="500">
                         水平测试线 y = {yLine.toFixed(1)}（交点：{hits.length} 个）
                       </text>
                       {hits.map((hx) => (
@@ -297,7 +297,7 @@ export function FunctionMapperLab({ defaultMode = 'restrict' }) {
                   return (
                     <g key={d}>
                       <circle cx="105" cy={y} r="15" fill="var(--card)" stroke="var(--accent)" strokeWidth="2.2" />
-                      <text x="105" y={y + 5} textAnchor="middle" fill="currentColor" fontSize="14" className="d-mono" fontWeight="700">
+                      <text x="105" y={y + 5} textAnchor="middle" fill="currentColor" fontSize="14" className="d-mono" fontWeight="500">
                         {d}
                       </text>
                     </g>
@@ -308,7 +308,7 @@ export function FunctionMapperLab({ defaultMode = 'restrict' }) {
                   return (
                     <g key={c}>
                       <circle cx="295" cy={y} r="15" fill="var(--card)" stroke="var(--kw)" strokeWidth="2.2" />
-                      <text x="295" y={y + 5} textAnchor="middle" fill="currentColor" fontSize="14" className="d-mono" fontWeight="700">
+                      <text x="295" y={y + 5} textAnchor="middle" fill="currentColor" fontSize="14" className="d-mono" fontWeight="500">
                         {c}
                       </text>
                     </g>
@@ -347,7 +347,7 @@ export function FunctionMapperLab({ defaultMode = 'restrict' }) {
 function MatrixGrid({ title, labels, matrix, onToggle, highlightRow = -1, highlightCol = -1, pivot = -1, addedSet = null }) {
   return (
     <div className="sbx-mat-box">
-      <div className="mono mb-2" style={{ fontSize: '.84rem', fontWeight: 700, textAlign: 'center' }}>{title}</div>
+      <div className="mono mb-2" style={{ fontSize: '.84rem', fontWeight: 500, textAlign: 'center' }}>{title}</div>
       <div
         className="mat-grid"
         style={{ gridTemplateColumns: `1.5rem repeat(${labels.length}, minmax(2.1rem, 2.5rem))` }}
@@ -467,7 +467,7 @@ function DigraphSvg({ labels, matrix }) {
       {pts.map((p, i) => (
         <g key={labels[i]}>
           <circle cx={p.x} cy={p.y} r="17" fill="var(--card)" stroke="var(--accent)" strokeWidth="2.5" />
-          <text x={p.x} y={p.y + 5} textAnchor="middle" fill="currentColor" fontSize="14" className="d-mono" fontWeight="700">
+          <text x={p.x} y={p.y + 5} textAnchor="middle" fill="currentColor" fontSize="14" className="d-mono" fontWeight="500">
             {labels[i]}
           </text>
         </g>
@@ -591,7 +591,7 @@ export function RelationMatrixLab() {
           highlightCol={opTab === 'comp' ? safeJ : -1}
         />
         <div className="sbx-mat-box" style={{ padding: '.5rem' }}>
-          <div className="mono" style={{ fontSize: '.82rem', fontWeight: 700, textAlign: 'center' }}>
+          <div className="mono" style={{ fontSize: '.82rem', fontWeight: 500, textAlign: 'center' }}>
             R₁ 实时有向图（红环=自环 · 绿=双向）
           </div>
           <DigraphSvg labels={labels} matrix={m1} />
@@ -647,7 +647,7 @@ export function RelationMatrixLab() {
         {opTab === 'comp' && (
           <div className="sbx-split" style={{ alignItems: 'center' }}>
             <div className="sbx-mat-box">
-              <div className="mono mb-2" style={{ fontSize: '.84rem', fontWeight: 700, textAlign: 'center' }}>
+              <div className="mono mb-2" style={{ fontSize: '.84rem', fontWeight: 500, textAlign: 'center' }}>
                 结果 M_(R₂∘R₁)（点击任意格看行列内积）
               </div>
               <div
@@ -685,7 +685,7 @@ export function RelationMatrixLab() {
                 <br />
                 右矩阵 M_R₂ 顶点 {labels[safeJ]} 列 = [{m2.map((r) => r[safeJ]).join(', ')}]ᵀ
               </p>
-              <p className="mono text-sm" style={{ margin: '.4rem 0', color: 'var(--kw)', fontWeight: 700 }}>
+              <p className="mono text-sm" style={{ margin: '.4rem 0', color: 'var(--kw)', fontWeight: 500 }}>
                 (M_(R₂∘R₁))_({labels[safeI]},{labels[safeJ]}) ={' '}
                 {labels.map((_, k) => `(${m1[safeI][k]}∧${m2[k][safeJ]})`).join(' ∨ ')} = {compMat[safeI][safeJ]}
               </p>
@@ -743,7 +743,7 @@ export function RelationMatrixLab() {
                         .join(', ') +
                       '}'}
                   </div>
-                  <div style={{ color: 'var(--warm)', fontWeight: 650 }}>
+                  <div style={{ color: 'var(--warm)', fontWeight: 500 }}>
                     {wSteps[safeWStep].added.length > 0
                       ? `本步新补上的 1（橙褐格）：${wSteps[safeWStep].added.map(([r, c]) => `(${labels[r]},${labels[c]})`).join('、')}`
                       : '本步交叉位置原本全都是 1（或无交叉），矩阵无新增边。'}
@@ -948,17 +948,17 @@ export function HassePosetLab() {
                     fill={inB ? 'var(--on-accent)' : 'currentColor'}
                     fontSize={str.length > 5 ? '10.5' : str.length > 3 ? '12' : '13.5'}
                     className="d-mono"
-                    fontWeight="700"
+                    fontWeight="500"
                   >
                     {str}
                   </text>
                   {isLub && (
-                    <text x={x + r + 7} y={y - 6} fontSize="11" fill="var(--ok)" className="d-mono" fontWeight="700">
+                    <text x={x + r + 7} y={y - 6} fontSize="11" fill="var(--ok)" className="d-mono" fontWeight="500">
                       LUB
                     </text>
                   )}
                   {isGlb && (
-                    <text x={x + r + 7} y={y + 15} fontSize="11" fill="var(--warn)" className="d-mono" fontWeight="700">
+                    <text x={x + r + 7} y={y + 15} fontSize="11" fill="var(--warn)" className="d-mono" fontWeight="500">
                       GLB
                     </text>
                   )}
@@ -973,7 +973,7 @@ export function HassePosetLab() {
 
         <div className="flex flex-col gap-3">
           <div className="sbx-panel">
-            <div className="mono mb-2" style={{ fontSize: '.88rem', fontWeight: 700, color: 'var(--accent)' }}>
+            <div className="mono mb-2" style={{ fontSize: '.88rem', fontWeight: 500, color: 'var(--accent)' }}>
               当前子集 B = {'{' + subset.map((i) => poset.elements[i]).join(', ') + '}'}
             </div>
             {subRes.empty ? (

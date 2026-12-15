@@ -26,7 +26,7 @@ export function ImplicationProbeLab() {
     <div>
       <div className="sbx-bar mb-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span style={{ fontSize: '.86rem', fontWeight: 600 }}>前件 p（期中考满 90 分）：</span>
+          <span style={{ fontSize: '.86rem', fontWeight: 500 }}>前件 p（期中考满 90 分）：</span>
           <button type="button" className={'sbx-btn' + (p ? ' on' : '')} onClick={() => setP(true)}>
             p = T（考到了）
           </button>
@@ -35,7 +35,7 @@ export function ImplicationProbeLab() {
           </button>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span style={{ fontSize: '.86rem', fontWeight: 600 }}>后件 q（周末请你吃火锅）：</span>
+          <span style={{ fontSize: '.86rem', fontWeight: 500 }}>后件 q（周末请你吃火锅）：</span>
           <button type="button" className={'sbx-btn' + (q ? ' on' : '')} onClick={() => setQ(true)}>
             q = T（请客了）
           </button>
@@ -47,7 +47,7 @@ export function ImplicationProbeLab() {
 
       <div className="sbx-split">
         <div className="sbx-panel">
-          <div style={{ fontSize: '.88rem', fontWeight: 600, marginBottom: '.5rem' }}>
+          <div style={{ fontSize: '.88rem', fontWeight: 500, marginBottom: '.5rem' }}>
             当前情境判断：
           </div>
           <p style={{ fontSize: '.9rem', margin: '0 0 .65rem' }}>
@@ -108,7 +108,7 @@ export function QuantifierGameLab() {
     <div>
       <div className="sbx-bar mb-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span style={{ fontSize: '.84rem', fontWeight: 600 }}>切换博弈句式：</span>
+          <span style={{ fontSize: '.84rem', fontWeight: 500 }}>切换博弈句式：</span>
           {[
             ['exists_forall_sum10', 'Q4b: ∃y ∀x (x+y=10)'],
             ['forall_exists_sum10', 'Q4c: ∀y ∃x (x+y=10)'],
@@ -129,7 +129,7 @@ export function QuantifierGameLab() {
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span style={{ fontSize: '.84rem', fontWeight: 600 }}>候选范围（Domain）：</span>
+          <span style={{ fontSize: '.84rem', fontWeight: 500 }}>候选范围（Domain）：</span>
           {[
             ['Z', '全体整数 ℤ（原卷条件）'],
             ['Z+', '正整数 ℤ⁺ = {1,2,3,…}'],
@@ -151,7 +151,7 @@ export function QuantifierGameLab() {
 
       <div className="sbx-split">
         <div className="sbx-panel">
-          <label htmlFor={numId} className="block mb-2" style={{ fontSize: '.86rem', fontWeight: 600 }}>
+          <label htmlFor={numId} className="block mb-2" style={{ fontSize: '.86rem', fontWeight: 500 }}>
             {gameKey === 'forall_exists_sum10'
               ? '第 1 步（对手 ∀ 先出牌）：替对手挑一个整数 y ='
               : '第 1 步（你 ∃ 先出牌）：试着押一个“万能整数” y ='}
@@ -193,7 +193,7 @@ export function QuantifierGameLab() {
 
         <div className="sbx-panel">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span className="mono" style={{ fontWeight: 650 }}>{info.formula}</span>
+            <span className="mono" style={{ fontWeight: 500 }}>{info.formula}</span>
             <span className={'tag ' + (info.formulaTrue ? 'ok' : 'bad')}>
               整句在 {domainKey === 'Z' ? 'ℤ' : 'ℤ⁺'} 上为 {info.formulaTrue ? 'True' : 'False'}
             </span>
@@ -245,7 +245,7 @@ export function InferenceChainLab() {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-2 mb-3">
-        <span style={{ fontSize: '.85rem', fontWeight: 600 }}>选择 Test 01 第 1b 题待查人物：</span>
+        <span style={{ fontSize: '.85rem', fontWeight: 500 }}>选择 Test 01 第 1b 题待查人物：</span>
         {['Bob', 'Noah', 'Jessica'].map((p) => (
           <button
             key={p}
@@ -262,7 +262,7 @@ export function InferenceChainLab() {
 
       <div className="sbx-split">
         <div className="sbx-panel">
-          <div style={{ fontSize: '.85rem', fontWeight: 600, marginBottom: '.55rem' }}>
+          <div style={{ fontSize: '.85rem', fontWeight: 500, marginBottom: '.55rem' }}>
             拨动 {state.person} 的真实情况（试着构造“前提全真、结论却假”的世界）：
           </div>
           <div className="grid gap-2" style={{ fontSize: '.84rem' }}>
@@ -288,7 +288,7 @@ export function InferenceChainLab() {
         </div>
 
         <div className="sbx-panel">
-          <div style={{ fontSize: '.85rem', fontWeight: 600, marginBottom: '.45rem' }}>
+          <div style={{ fontSize: '.85rem', fontWeight: 500, marginBottom: '.45rem' }}>
             题目四条前提与待判结论核查：
           </div>
           <div className="grid gap-1.5 mb-3" style={{ fontSize: '.82rem' }}>

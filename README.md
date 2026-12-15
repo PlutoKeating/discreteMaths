@@ -12,7 +12,8 @@
 ├── src/
 │   ├── main.jsx               # 首页挂载
 │   ├── Home.jsx               # 首页：课程追问卡片列表（Logic → Relation → Counting → Graph）
-│   ├── styles.css             # 沉静纸感编辑部设计令牌（浅色/深色）+ 阅读器与交互教具样式
+│   ├── styles.css             # Causally design system 令牌（仅浅色）+ 阅读器与交互教具样式
+│   ├── fonts/                 # 随站打包的字体：Atkinson Hyperlegible Next、Host Grotesk、Geist、Noto Sans SC 分片（均为 OFL）
 │   └── components/
 │       ├── CourseReader.jsx   # 渐进式连续阅读器（左侧分幕问题目录、内嵌实验、真题落笔框、分级练习与三个工具抽屉）
 │       ├── courseStorage.js   # 本机分课程隔离存储（已读进度、各节思考笔记与 Markdown 导出）

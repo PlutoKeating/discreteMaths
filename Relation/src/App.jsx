@@ -33,27 +33,27 @@ function RelationHeroVisual() {
       </g>
       <g fontFamily="var(--font-reading)">
         <rect x="28" y="152" width="144" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.5" />
-        <text x="100" y="177" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="650">
+        <text x="100" y="177" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="500">
           集合与配对 (a, b)
         </text>
 
         <rect x="28" y="92" width="144" height="40" rx="8" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-        <text x="100" y="117" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="600">
+        <text x="100" y="117" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="500">
           可逆函数手术 (Q1)
         </text>
 
         <rect x="202" y="152" width="188" height="40" rx="8" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-        <text x="296" y="177" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="600">
+        <text x="296" y="177" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="500">
           0-1 矩阵闭包 (Q2)
         </text>
 
         <rect x="202" y="92" width="188" height="40" rx="8" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-        <text x="296" y="117" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="600">
+        <text x="296" y="117" textAnchor="middle" fill="var(--fg)" fontSize="12.5" fontWeight="500">
           性质与等价证明 (Q3·Q4)
         </text>
 
         <rect x="202" y="34" width="188" height="40" rx="8" fill="var(--paper)" stroke="var(--warm)" strokeWidth="1.5" />
-        <text x="296" y="59" textAnchor="middle" fill="var(--warm)" fontSize="12.5" fontWeight="650">
+        <text x="296" y="59" textAnchor="middle" fill="var(--warm)" fontSize="12.5" fontWeight="500">
           Hasse 图与格 (Q5)
         </text>
 

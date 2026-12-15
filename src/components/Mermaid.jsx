@@ -5,22 +5,21 @@ function loadMermaid() {
   if (!mermaidPromise) {
     mermaidPromise = import('mermaid').then((mod) => {
       const m = mod.default || mod;
-      const dark = typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
       m.initialize({
         startOnLoad: false,
         securityLevel: 'loose',
         theme: 'base',
-        fontFamily: '"Inter","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif',
+        fontFamily: '"Geist","Noto Sans SC",ui-sans-serif,system-ui,sans-serif',
         flowchart: { htmlLabels: true, curve: 'basis', padding: 12 },
         themeVariables: {
-          primaryColor: dark ? '#21382f' : '#e4efe9',
-          primaryTextColor: dark ? '#e7ece9' : '#22312b',
-          primaryBorderColor: dark ? '#6ec4a3' : '#24634d',
-          lineColor: dark ? '#8cd4b8' : '#24634d',
-          secondaryColor: dark ? '#2a2824' : '#f3f2eb',
-          tertiaryColor: dark ? '#1d2420' : '#fffefa',
-          clusterBkg: dark ? '#1d2420' : '#fffefa',
-          edgeLabelBackground: dark ? '#1d2420' : '#fffefa',
+          primaryColor: 'rgb(250,248,245)',
+          primaryTextColor: 'rgb(43,43,43)',
+          primaryBorderColor: 'rgb(94,94,94)',
+          lineColor: 'rgb(94,94,94)',
+          secondaryColor: 'rgb(211,227,240)',
+          tertiaryColor: 'rgb(255,253,250)',
+          clusterBkg: 'rgb(255,253,250)',
+          edgeLabelBackground: 'rgb(255,253,250)',
           fontSize: '14px',
         },
       });
