@@ -32,7 +32,10 @@ test('100 minutes cover both tests and Tutorials 07–09, followed by 20 minutes
     const raw = read(c.id);
     assert.match(raw, /^> \*\*一句话\*\*：/, c.id);
     assert.match(raw, /^\*\*自查\*\* /m, c.id);
-    assert.ok(raw.length <= 1500, c.id);
+    const [lesson, practice] = raw.split('## 动笔练习');
+    assert.match(lesson, /^## 先懂概念\n[\s\S]+^\*\*换个问法\*\* .+/m, c.id);
+    assert.doesNotMatch(lesson, /^### 例 /m, c.id);
+    assert.match(practice, /^\s*### 例 1 · /, c.id);
     const examples = raw.match(/^### .+$/gm) || [];
     assert.ok(examples.length >= 1 && examples.length <= 3, c.id);
     assert.equal((raw.match(/<details>/g) || []).length, examples.length, c.id);
@@ -50,6 +53,25 @@ test('100 minutes cover both tests and Tutorials 07–09, followed by 20 minutes
     'Tutorial 09': [1, 2, 3, 4, 5, 6, 7, 8, 9],
   };
   assert.deepEqual(covered, new Set(Object.entries(expected).flatMap(([src, ns]) => ns.map(n => src + ' Q' + n))));
+});
+
+test('introductions cover related rules before practice, including all graph models and degree laws', () => {
+  const concepts = {
+    l1: ['充分条件', '必要条件', '逆否命题'],
+    l3: ['论域', '否定', '量词'],
+    r4: ['反对称', '传递', '等价类', '划分'],
+    r5: ['自反闭包', '对称闭包', '传递闭包'],
+    c2: ['不可重复', '可重复', '排列', '组合'],
+    c3: ['下限', '上限', '编号'],
+    g1: ['Simple graph', 'Multigraph', 'Pseudograph', 'Simple directed graph', 'Directed multigraph',
+      'Mixed graph', '握手定理 1', '握手定理 2', '握手定理 3', '奇度点', '出度', '入度'],
+  };
+  for (const [id, terms] of Object.entries(concepts)) {
+    const intro = read(id).split('## 动笔练习')[0].toLowerCase();
+    for (const term of terms) assert.ok(intro.includes(term.toLowerCase()), id + ' ' + term);
+  }
+  assert.match(glossaryFor('g3').lookup('simple').def, /Tutorial 08/);
+  assert.match(glossaryFor('g5').lookup('Eulerian').def, /欧拉通路/);
 });
 
 test('ten English prompts keep hints and links to the relevant lesson inside answers', () => {

@@ -23,7 +23,7 @@ const CHAPTERS = [
   {
     num: '03',
     href: '/Counting/',
-    link: '/Final/#/c3',
+    link: '/Final/#/c1',
     title: '计数与递推：不把所有方案一个个列出来，怎么算准到底有多少种？',
     examScope: '按 Tutorial 07 练习 · 25 分钟',
     ready: true,
@@ -61,7 +61,7 @@ export default function Home() {
       <a className="final-banner" href="/Final/">
         <span>
           <span className="final-banner-tag">期末冲刺</span>
-          <strong>100 分钟练英文题，20 分钟闭卷自测</strong>
+          <strong>100 分钟学概念、练英文题，20 分钟闭卷自测</strong>
           <span className="final-banner-sub">逻辑证明 · 函数与关系 · 计数与递推 · 图论 · 十题自测</span>
         </span>
         <span className="course-card-cta">进入期末冲刺 ↗</span>

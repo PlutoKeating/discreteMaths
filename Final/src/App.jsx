@@ -32,7 +32,11 @@ const glueMathPunct = (md) =>
       i % 2 ? part : part.replace(/(?<![\\$])(\$[^$\n]{1,30}(?<!\\)\$)([，。、；：）」！？,.;:)]+)/g, '<span class="nb">$1$2</span>')
     )
     .join('');
-const sourceOf = (id) => glueMathPunct(breakSubparts(SOURCES[`../cards/${id}.md`] || ''));
+const sourceOf = (id) => {
+  const raw = SOURCES[`../cards/${id}.md`];
+  const labeled = raw.replace(/^### 例 (\d+) · /gm, (_, n) => n === '1' ? '### 主练 · ' : `### 加练 ${n - 1} · `);
+  return glueMathPunct(breakSubparts(labeled));
+};
 
 function loadDone() {
   try {
@@ -113,14 +117,14 @@ function Overview({ done }) {
   return (
     <main className="final-overview">
       <span className="eyebrow">离散数学 · 考前 3 小时</span>
-      <h1 className="final-h1">100 分钟练题，20 分钟闭卷自测</h1>
+      <h1 className="final-h1">100 分钟学概念、练题，20 分钟自测</h1>
       <p className="final-lead">
-        每题先读英文，试写第一步，卡住就看中文思路，再对照答案补理由。到时还没做完就先跳过。其余 60 分钟留给休息和考前准备。
+        每页先看概念和小例子，再试着回答「换个问法」。主练先写第一步，展开答案核对。加练有余力再做。另留 60 分钟休息和准备。
       </p>
       <StudyLink label={next.title} className="final-cta" href={`#/${next.id}`}>
-        {!remaining.length ? '再练一次' : remaining.length === ALL_CARDS.length ? '开始练习' : '继续练习'} · {next.title} →
+        {!remaining.length ? '再练一次' : remaining.length === ALL_CARDS.length ? '从零开始' : '继续学习'} · {next.title} →
       </StudyLink>
-      <span className="final-remaining">{remaining.length ? `剩余练习约 ${minutesOf(remaining)} 分钟` : '全部完成'}</span>
+      <span className="final-remaining">{remaining.length ? `剩余约 ${minutesOf(remaining)} 分钟` : '全部完成'}</span>
 
       <section className="final-signals" aria-label="复习顺序">
         <div className="final-signal-grid">
