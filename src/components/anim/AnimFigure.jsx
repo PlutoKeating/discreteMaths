@@ -9,7 +9,7 @@ export function parseAnim(source) {
   return { id: id.trim(), caption: rest.join(' ').trim() };
 }
 
-export default function AnimFigure({ source }) {
+export default function AnimFigure({ source, renderTerms }) {
   const { id, caption } = parseAnim(source);
   const load = SCENES[`./scenes/${id}.jsx`];
   const [loaded, setLoaded] = useState(null);
@@ -29,7 +29,7 @@ export default function AnimFigure({ source }) {
   return (
     <figure className="anim-fig">
       {loaded ? (
-        <loaded.AnimPlayer scene={loaded.scene} caption={caption} />
+        <loaded.AnimPlayer renderTerms={renderTerms} scene={loaded.scene} caption={caption} />
       ) : (
         <div className="anim-placeholder" aria-label="动画加载中" />
       )}

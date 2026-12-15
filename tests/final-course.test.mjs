@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { glossaryFor } from '../Final/src/glossary.js';
+import { preprocess } from '../src/components/markdownPreprocess.js';
 import { MODULES, ALL_CARDS, LEVELS } from '../Final/src/manifest.js';
 import { parseGraphSpec, layoutGraph } from '../src/components/graphSpec.js';
 
@@ -95,4 +97,35 @@ test('every ```anim block names an existing scene, and every scene is used by a 
     assert.match(src, /export default \{[^}]*captions[^}]*Scene[^}]*\}/, `${f} must export { width, height, captions, Scene }`);
   }
   assert.ok(used.size > 0, 'cards should contain animations');
+});
+
+test('each worked example gives Chinese meaning and reasoning before the answer', () => {
+  for (const { id } of ALL_CARDS) {
+    for (const example of read(id).split(/^### 例 /m).slice(1)) {
+      const prompt = example.split('<details>')[0];
+      assert.match(prompt, /\n\n\*\*题意\*\* [^\n]*\p{Script=Han}[^\n]*\n\n\*\*思路\*\* [^\n]*\p{Script=Han}[^\n]*\n\n$/u,
+        id + ' ' + example.split('\n')[0]);
+    }
+  }
+});
+
+test('Final uses subject-specific definitions and matches full phrases outside math and diagrams', () => {
+  assert.equal(glossaryFor('l1').lookup('inverse').zh, '否命题');
+  assert.match(glossaryFor('r3').lookup('inverse').zh, /逆关系/);
+  assert.match(glossaryFor('c1').lookup('adjacent').def, /位置/);
+  assert.match(glossaryFor('g1').lookup('adjacent').def, /边/);
+  const graph = glossaryFor('g5');
+  const raw = '$graph$\n\n```graph\nnodes: a(0,0)\n```';
+  const text = preprocess('Find an Euler circuit.\n' + raw, graph.patterns);
+  assert.ok(text.includes('>Euler circuit</abbr>'));
+  assert.ok(text.endsWith(raw));
+  for (const { id } of ALL_CARDS) {
+    const glossary = glossaryFor(id);
+    const rendered = preprocess(read(id), glossary.patterns);
+    assert.match(rendered, /<abbr data-term=/, id);
+    for (const [, key] of rendered.matchAll(/<abbr data-term="([^"]+)"/g)) {
+      const term = glossary.lookup(key);
+      assert.ok(term?.zh && term.def, id + ' ' + key);
+    }
+  }
 });

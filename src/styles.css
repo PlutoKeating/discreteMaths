@@ -1639,3 +1639,8 @@ button { cursor: pointer; }
   .final-article .md table:has(th:nth-child(5)) { min-width: 540px; }
   .final-article .md table:has(th:nth-child(6)) { min-width: 660px; }
 }
+
+.study-link { position: relative; isolation: isolate; }
+.study-link > a { position: absolute; inset: 0; border-radius: inherit; }
+.study-link .term { position: relative; }
+.term:focus-visible, .study-link > a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

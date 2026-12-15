@@ -21,7 +21,7 @@ const katexOptions = {
   },
 };
 
-function makeComponents(lookup) {
+function makeComponents(lookup, renderTerms) {
   return {
     table: ({ node, ...props }) => <div className="tbl"><table {...props} /></div>,
     abbr: ({ node, children, ...props }) => {
@@ -32,8 +32,8 @@ function makeComponents(lookup) {
     code: ({ node, className, children, ...props }) => {
       const lang = /language-(\w+)/.exec(className || '')?.[1];
       if (lang === 'mermaid') return <Mermaid chart={String(children).replace(/\n$/, '')} />;
-      if (lang === 'graph') return <GraphFigure source={String(children)} />;
-      if (lang === 'anim') return <AnimFigure source={String(children)} />;
+      if (lang === 'graph') return <GraphFigure renderTerms={renderTerms} source={String(children)} />;
+      if (lang === 'anim') return <AnimFigure renderTerms={renderTerms} source={String(children)} />;
       return <code className={className} {...props}>{children}</code>;
     },
     pre: ({ node, children, ...props }) => {
@@ -44,9 +44,9 @@ function makeComponents(lookup) {
   };
 }
 
-export default function Markdown({ source, glossary }) {
+export default function Markdown({ source, glossary, renderTerms }) {
   const text = useMemo(() => preprocess(source, glossary?.patterns), [source, glossary]);
-  const components = useMemo(() => makeComponents(glossary?.lookup), [glossary]);
+  const components = useMemo(() => makeComponents(glossary?.lookup, renderTerms && ((text) => renderTerms(text, glossary))), [glossary, renderTerms]);
   const rootRef = useRef(null);
 
   // 行内公式比所在行还宽时才加 katex-wide（可横滑），其余保持正常的行内排版。

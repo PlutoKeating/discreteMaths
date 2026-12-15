@@ -58,7 +58,7 @@ function Label({ text }) {
   );
 }
 
-export default function GraphFigure({ source }) {
+export default function GraphFigure({ source, renderTerms = (text) => text }) {
   const markerId = useId().replace(/:/g, '');
   const parsed = useMemo(() => {
     try {
@@ -134,7 +134,7 @@ export default function GraphFigure({ source }) {
         ))}
       </svg>
       </div>
-      {spec.caption && <figcaption>{spec.caption}</figcaption>}
+      {spec.caption && <figcaption>{renderTerms(spec.caption)}</figcaption>}
     </figure>
   );
 }

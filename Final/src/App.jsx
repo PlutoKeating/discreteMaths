@@ -2,6 +2,25 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Markdown from '../../src/components/Markdown.jsx';
 import { MODULES, ALL_CARDS, LEVELS, STORAGE_KEY } from './manifest.js';
 
+import Term from '../../src/components/Term.jsx';
+import { glossary, glossaryFor } from './glossary.js';
+
+function withTerms(text, dictionary = glossary) {
+  return text.split(dictionary.words).map((part, i) =>
+    i % 2 ? <Term key={i} term={dictionary.lookup(part)}>{part}</Term> : part
+  );
+}
+
+// 链接铺满卡片，术语按钮独立响应点击和键盘操作。
+function StudyLink({ href, className = '', label, children, ...props }) {
+  return (
+    <span className={className + ' study-link'}>
+      <a href={href} aria-label={label} {...props} />
+      {children}
+    </span>
+  );
+}
+
 const SOURCES = import.meta.glob('../cards/*.md', { query: '?raw', import: 'default', eager: true });
 // 题干引用块里以 a)、(b)、(ii)、(1) 开头的小问各占一行：在上一行末尾补 Markdown 硬换行。
 const breakSubparts = (md) => md.replace(/\n> (?=\(?(?:[a-z]|[ivx]{1,4}|\d{1,2})\)\s)/g, '  \n> ');
@@ -72,16 +91,16 @@ function CardList({ module, done, currentId }) {
     <ol className="final-card-list">
       {module.cards.map((c, i) => (
         <li key={c.id}>
-          <a href={`#/${c.id}`} className={'final-card-link' + (c.id === currentId ? ' current' : '')} aria-current={c.id === currentId ? 'page' : undefined}>
+          <StudyLink label={c.title} href={`#/${c.id}`} className={'final-card-link' + (c.id === currentId ? ' current' : '')} aria-current={c.id === currentId ? 'page' : undefined}>
             <span className={'final-check' + (done[c.id] ? ' on' : '')} aria-hidden="true">
               {done[c.id] ? '✓' : `${module.code}${i + 1}`}
             </span>
             <span className="final-card-link-text">
-              <span className="final-card-link-title">{c.title}</span>
-              <span className="final-card-link-sub">{c.sub}</span>
+              <span className="final-card-link-title">{withTerms(c.title)}</span>
+              <span className="final-card-link-sub">{withTerms(c.sub)}</span>
             </span>
             <LevelTag level={c.level} />
-          </a>
+          </StudyLink>
         </li>
       ))}
     </ol>
@@ -92,25 +111,25 @@ function Overview({ done }) {
   const next = ALL_CARDS.find((c) => !done[c.id]) || ALL_CARDS[0];
   return (
     <main className="final-overview">
-      <span className="eyebrow">Final Exam · Dr Patrick Chan · Rosen 教材</span>
+      <span className="eyebrow">{withTerms('Final Exam')} · Dr Patrick Chan · Rosen 教材</span>
       <h1 className="final-h1">期末考什么，每类题怎么拿分</h1>
       <p className="final-lead">
-        全卷四个模块，{ALL_CARDS.length} 张考点卡。每张卡只回答五件事：这是什么、怎么考、固定解法、例题与英文标准答案、扣分点。标「必考」的先看。
+        全卷四个模块，{ALL_CARDS.length} 张考点卡。每张卡只回答五件事：这是什么、怎么考、固定解法、例题与英文标准答案、扣分点。标「必考」的先看。点虚线下的英文查释义。
       </p>
-      <a className="final-cta" href={`#/${next.id}`}>
-        {Object.keys(done).length ? `接着看：${next.title}` : `从第一张开始：${next.title}`}
-      </a>
+      <StudyLink label={next.title} className="final-cta" href={`#/${next.id}`}>
+        {Object.keys(done).length ? '接着看：' : '从第一张开始：'}{withTerms(next.title)}
+      </StudyLink>
 
       <section className="final-signals" aria-label="老师给的考法提示">
         <h2 className="final-h2">老师给的考法提示</h2>
         <div className="final-signal-grid">
           {MODULES.slice(0, 4).map((m) => (
-            <a key={m.id} className="final-signal" href={`#/${m.cards[0].id}`}>
+            <StudyLink label={m.name} key={m.id} className="final-signal" href={`#/${m.cards[0].id}`}>
               <span className="final-signal-exam">{m.exam}</span>
-              <strong>{m.name}</strong>
+              <strong>{withTerms(m.name)}</strong>
               <span className="final-signal-ch">{m.chapters}</span>
-              <span className="final-signal-text">{m.signal}</span>
-            </a>
+              <span className="final-signal-text">{withTerms(m.signal)}</span>
+            </StudyLink>
           ))}
         </div>
       </section>
@@ -118,7 +137,7 @@ function Overview({ done }) {
       {MODULES.map((m) => (
         <section key={m.id} className="final-module">
           <div className="final-module-head">
-            <h2 className="final-h2">{m.name}</h2>
+            <h2 className="final-h2">{withTerms(m.name)}</h2>
             <span className="final-module-meta">
               {m.chapters} · {m.exam} · 已掌握 {m.cards.filter((c) => done[c.id]).length}/{m.cards.length}
             </span>
@@ -150,7 +169,7 @@ function CardView({ card, done, toggleDone }) {
           {MODULES.map((m) => (
             <div key={m.id} className="final-side-group">
               <div className="final-side-title">
-                {m.name}
+                <div>{withTerms(m.name)}</div>
                 <span>{m.exam}</span>
               </div>
               <CardList module={m} done={done} currentId={card.id} />
@@ -161,17 +180,17 @@ function CardView({ card, done, toggleDone }) {
         <main className="final-main">
           <div className="final-card-head">
             <span className="eyebrow">
-              {card.moduleName} · {card.code}
+              {withTerms(card.moduleName)} · {card.code}
               {MODULES.find((m) => m.id === card.moduleId).cards.findIndex((c) => c.id === card.id) + 1}
             </span>
-            <h1 className="final-h1">{card.title}</h1>
+            <h1 className="final-h1">{withTerms(card.title)}</h1>
             <p className="final-card-sub">
-              <LevelTag level={card.level} /> {LEVELS[card.level].hint} · {card.sub}
+              <LevelTag level={card.level} /> {LEVELS[card.level].hint} · {withTerms(card.sub)}
             </p>
           </div>
 
           <article className="final-article">
-            {source ? <Markdown key={card.id} source={source} /> : <p className="final-empty">这张卡还在整理中。</p>}
+            {source ? <Markdown key={card.id} source={source} glossary={glossaryFor(card.id)} renderTerms={withTerms} /> : <p className="final-empty">这张卡还在整理中。</p>}
           </article>
 
           <div className="final-foot">
@@ -179,8 +198,8 @@ function CardView({ card, done, toggleDone }) {
               {done[card.id] ? '✓ 已掌握（点击取消）' : '这张卡我会了'}
             </button>
             <div className="final-pager">
-              {prev ? <a href={`#/${prev.id}`}>← {prev.title}</a> : <a href="#/">← 全课地图</a>}
-              {next ? <a href={`#/${next.id}`}>{next.title} →</a> : <a href="#/">回到全课地图 →</a>}
+              {prev ? <StudyLink label={prev.title} href={`#/${prev.id}`}>← {withTerms(prev.title)}</StudyLink> : <a href="#/">← 全课地图</a>}
+              {next ? <StudyLink label={next.title} href={`#/${next.id}`}>{withTerms(next.title)} →</StudyLink> : <a href="#/">回到全课地图 →</a>}
             </div>
           </div>
         </main>

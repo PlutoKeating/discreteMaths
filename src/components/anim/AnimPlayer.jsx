@@ -9,7 +9,7 @@ const clock = (frame) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 
-export default function AnimPlayer({ scene, caption }) {
+export default function AnimPlayer({ scene, caption, renderTerms = (text) => text }) {
   const { Scene, width, height } = scene;
   const { steps: subs, total } = useMemo(() => timeline(scene.captions), [scene]);
   const playerRef = useRef(null);
@@ -136,8 +136,8 @@ export default function AnimPlayer({ scene, caption }) {
         </span>
       </div>
 
-      <p className="anim-say">{subs[sub].text}</p>
-      {caption && <p className="anim-caption">{caption}</p>}
+      <p className="anim-say">{renderTerms(subs[sub].text)}</p>
+      {caption && <p className="anim-caption">{renderTerms(caption)}</p>}
     </div>
   );
 }
