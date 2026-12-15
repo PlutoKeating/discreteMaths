@@ -85,7 +85,7 @@ npm run preview      # 本地预览生产构建产物
 
 ## 部署（Cloudflare Workers）
 
-仓库已连接 Cloudflare Workers Builds，推送到 `main` 即自动执行 `npm run build` 与 `npx wrangler deploy` 发布 `dist/`。
+本仓库日常变更已获长期发布授权。验证通过后将本次修改全部提交到 `main`，确认 `git status --porcelain` 无输出，直接执行 `git push origin main`。Cloudflare Workers Builds 自动执行 `npm run build` 与 `npx wrangler deploy` 发布 `dist/`。发布后核对远端提交、构建状态、线上页面与本地工作区。
 
 ## 新增或修改一门课程
 

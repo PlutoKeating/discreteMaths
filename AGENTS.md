@@ -13,7 +13,7 @@
 - 构建：`npm run build`
 - 测试：`npm test`
 - 同步导读：`npm run sync:guides`
-- 发布：`npm run deploy`（wrangler）
+- 发布：`git push origin main` 触发 Cloudflare Workers Builds，由 Wrangler 部署
 
 ## 目录
 
@@ -35,11 +35,11 @@
 ## 本地硬约束
 
 - 改动内容后跑 `npm test` 与 `npm run build`。
-- 发布走 wrangler，需本人授权。
+- 本人已长期授权本仓库的常规提交、推送和生产发布，无需逐次审批。
 
 ## 谁能授权
 
-- 站点发布：本人。
+- 站点常规发布按下方工作流自动执行。
 - 改仓库可见性：本人。
 
 ---
@@ -111,62 +111,18 @@ git commit -m "<clear local commit message>"
 
 如果存在 **非常确定与你先前工作完全无关的文件改动** ，则需要在其他工作全部完成后的最后询问用户如何后续处理
 
-### 3.3 Agent 高效且谨慎的 push 原则
+### 3.3 常规推送与发布授权
 
-为方便开发与运维，Agent 可以执行push工作，但 **需要遵守以下的 push 规则**
-
-其一，Agent 可以对 **非 main 分支（或：非特定的生产分支）** 执行远程推送命令，包括但不限于：
-
-```bash
-git push -u xxx <feature-branch>
-```
-
-其二，Agent 可以 **在经过用户当下最新的显式授权时（该授权可能在附近的上下文中提出，此时无需询问）** 对 **main 分支（或：特定的生产分支）** 执行远程推送命令，包括但不限于：
-
-```bash
-git push
-git push -u xxx main
-```
-
-其三，Agent 严令禁止在 **未二次确认授权时** 执行任何破坏性的远程推送命令，包括但不限于：
-
-```bash
-git push --force
-git push --force-with-lease
-```
-
-原因：
-
-- 远程分支会影响多人协作和发布流水线。
-- 推送可能触发 CI/CD、部署、合并规则或生产流程。
-- 远程发布权必须由人类开发者或项目维护者控制。
-
-Agent 在本地完成 commit后，是否 push、何时 push、push 到哪个远程分支，必须由 Human 决定并执行。
-
-再次强调，该 Human 授权在不清晰时需要立即停止工作并询问，在授权清晰时无需询问，直接执行，执行后需要详细汇报 push 工作的细节和涉及范围
+本仓库执行本人已明确授权的直推流程，优先于通用的逐次审批和多分支约定。所有任务修改均提交至 `main`，直接推送上线。强制推送（含 `--force-with-lease`）仍需二次确认。
 
 ---
 
-## 4. 分支工作流
+## 4. 分支与发布工作流
 
-本项目采用面向多人协作的标准环境流：
-
-```text
-personal feature branch -> staging branch -> production branch
-```
-
-Agent 必须默认理解以下含义：
-
-- `feature/<name>` 或个人特性分支：开发和修复的工作区。
-- `staging`：集成验证分支，对应预生产或测试环境。
-- `production`：生产发布分支，只接受已经验证并批准的变更。
-
-Agent 的工作边界：
-
-- 可以在当前本地分支上修改、暂存、提交。
-- 不得自行把变更合并到 `staging` 或 `production`。
-- 不得自行创建远程分支或推送远程。
-- 如果用户要求涉及 `staging` 或 `production`，必须先说明风险，并只在本地准备变更。
+1. 在 `main` 完成本次修改，运行 `npm test` 和 `npm run build`，确认通过。
+2. 检查差异，按逻辑变更提交全部任务文件。用 `git status --porcelain` 确认工作区干净，保留已有用户工作，遵循第 3 节对无关文件和敏感文件的要求。
+3. 直接执行 `git push origin main`，由 Cloudflare Workers Builds 自动发布生产站点。
+4. 核对本地与远端提交一致，检查对应提交的 Workers Builds 结果和线上页面，再次确认工作区干净。汇报提交、部署和访问验证结果，明确说明未能验证的部分。
 
 ---
 
