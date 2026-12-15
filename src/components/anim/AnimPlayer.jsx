@@ -110,6 +110,9 @@ export default function AnimPlayer({ scene, caption }) {
           compositionHeight={height}
           style={{ width: '100%' }}
           loop
+          // 动画没有声音：静音并且不预留音频标签，Player 就不会创建 AudioContext（也就没有自动播放的音频警告）。
+          initiallyMuted
+          numberOfSharedAudioTags={0}
           controls={false}
           clickToPlay={false}
           doubleClickToFullscreen={false}
