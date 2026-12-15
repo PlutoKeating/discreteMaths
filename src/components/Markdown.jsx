@@ -6,6 +6,7 @@ import rehypeKatex from 'rehype-katex';
 import rehypeRaw from 'rehype-raw';
 import Mermaid from './Mermaid.jsx';
 import GraphFigure from './GraphFigure.jsx';
+import AnimFigure from './anim/AnimFigure.jsx';
 import Term from './Term.jsx';
 import { preprocess } from './markdownPreprocess.js';
 
@@ -32,11 +33,12 @@ function makeComponents(lookup) {
       const lang = /language-(\w+)/.exec(className || '')?.[1];
       if (lang === 'mermaid') return <Mermaid chart={String(children).replace(/\n$/, '')} />;
       if (lang === 'graph') return <GraphFigure source={String(children)} />;
+      if (lang === 'anim') return <AnimFigure source={String(children)} />;
       return <code className={className} {...props}>{children}</code>;
     },
     pre: ({ node, children, ...props }) => {
       const child = Array.isArray(children) ? children[0] : children;
-      if (/language-(mermaid|graph)/.test(child?.props?.className || '')) return <>{children}</>;
+      if (/language-(mermaid|graph|anim)/.test(child?.props?.className || '')) return <>{children}</>;
       return <pre {...props}>{children}</pre>;
     },
   };

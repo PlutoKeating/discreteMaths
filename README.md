@@ -22,6 +22,11 @@
 │       ├── Mermaid.jsx        # Mermaid 图表渲染
 │       ├── GraphFigure.jsx    # ```graph 代码块渲染：图论的图、关系有向图、Hasse 图、函数箭头图（SVG）
 │       ├── graphSpec.js       # graph 描述语言的解析与布局（顶点坐标、五种边、自环、着色）
+│       ├── anim/              # ```anim 代码块：Remotion Player 在页面里实时播放的 SVG 动画（不导出视频，按需加载）
+│       │   ├── AnimFigure.jsx #   代码块占位与懒加载（scenes/ 由 import.meta.glob 自动注册）
+│       │   ├── AnimPlayer.jsx #   视频式控件：播放/暂停、重播、拖动进度，字幕随时间轴切换；滚进视口自动播放
+│       │   ├── kit.jsx        #   帧驱动图元与时间工具（glide、blend、Roll、Arrow、Node…），文件头写着连贯动作约定
+│       │   └── scenes/*.jsx   #   每段动画一个文件，导出 { width, height, captions, Scene }
 │       ├── Term.jsx           # 英文术语轻虚线点击释义气泡
 │       └── markdownPreprocess.js # 术语自动识别与高亮预处理
 ├── Logic-and-Proof/           # 课程 01：逻辑与证明（以 Test 01 · 60 分为主线，4 幕 7 问，已开放）
@@ -49,7 +54,7 @@
 ├── Counting/ Graph/           # 计数与图论的课件、Tutorial PDF（已 gitignore；内容讲解在 Final/ 的 C、G 两组卡片）
 ├── Course-Info/               # 课程介绍 PDF（Course-Introduction.pdf，已 gitignore）
 ├── scripts/sync-guides.mjs    # 从课程源码同步生成两份离线 Midterm-Review-Guide.md
-├── tests/*.test.mjs           # Node 原生测试（数学引擎、去术语堆砌检查、存储隔离、SSR 公式/粗体渲染校验、期末卡片结构与 graph 图示解析）
+├── tests/*.test.mjs           # Node 原生测试（数学引擎、去术语堆砌检查、存储隔离、SSR 公式/粗体渲染校验、期末卡片结构、graph 图示解析与 anim 动画引用）
 ├── vite.config.js             # 多页面入口注册
 ├── wrangler.jsonc             # Cloudflare Workers 静态资源配置（托管 dist/）
 └── package.json
@@ -81,4 +86,5 @@ npm run preview      # 本地预览生产构建产物
 1. 在 `Final/src/manifest.js` 对应模块的 `cards` 里登记 `id`、考频等级 `level`（3 必考、2 常考、1 了解）、标题与副标题。
 2. 新建 `Final/cards/<id>.md`：以 `> **一句话**：…` 开头，随后依次是 `## 1. 这是什么`、`## 2. 怎么考`、`## 3. 解法模板`、`## 4. 例题`、`## 5. 扣分点` 五个固定小节；每道例题用 `### 例 N · 来源` 加一个折叠的 `<details><summary>标准答案</summary>`（`<summary>` 后、`</details>` 前各空一行）。速查组（k 开头）不受五段结构约束。
 3. 需要画图时写 ```` ```graph ```` 代码块：`nodes: a(0,0) b(80,0)[显示文字]#1`、`edges: a-b a>b a=b a..b a@ a-b:标签`、`text: x,y 文字`、`caption: 图注`。
-4. 运行 `npm test && npm run build`。
+4. 需要动画时写 ```` ```anim ```` 代码块：第一行是 `src/components/anim/scenes/` 下的文件名（不带 `.jsx`），其余行是图注。场景按 `kit.jsx` 文件头的约定写成连贯动作：状态变化靠移动、变形和渐变完成，不做幻灯片式的翻页。
+5. 运行 `npm test && npm run build`。

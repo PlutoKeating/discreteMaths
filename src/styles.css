@@ -1241,6 +1241,73 @@ button { cursor: pointer; }
 .prop-pill.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* ============================================================
+   动画示意图（```anim 块：Remotion Player 实时播放 SVG）
+   ============================================================ */
+.anim-fig { margin: 1.4rem 0; }
+.anim-box,
+.anim-placeholder {
+  background: var(--card-beige);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.anim-placeholder { aspect-ratio: 16 / 9; }
+.anim-box { padding: 0.9rem 0.9rem 1rem; }
+.anim-stage { cursor: pointer; border-radius: var(--radius-note); overflow: hidden; background: var(--surface); }
+.anim-ctrl { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.8rem; }
+.anim-btn {
+  flex: none;
+  height: 2.25rem;
+  padding: 0 0.95rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+.anim-btn.play { min-width: 4.4rem; background: var(--cta); color: var(--btn-text); box-shadow: none; }
+.anim-btn:hover { background: var(--cta); color: var(--btn-text); box-shadow: none; }
+.anim-btn.play:hover { background: var(--text); }
+.anim-bar {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  margin: 0 0.35rem;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  touch-action: none;
+}
+.anim-bar::before { content: ""; position: absolute; inset: -14px 0; }
+.anim-bar-fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: var(--cta); }
+.anim-bar-fill::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--cta);
+}
+.anim-time { flex: none; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.anim-say { margin: 0.7rem 0.15rem 0; min-height: 3.4em; font-size: 0.98rem; line-height: 1.7; color: var(--text); }
+.anim-caption { margin: 0.35rem 0.15rem 0; font-size: 0.86rem; color: var(--muted); }
+@media (max-width: 640px) {
+  /* 窄屏上画面越宽字越大：框体伸到接近屏幕边缘，内边距收窄。 */
+  .anim-fig { margin-inline: -0.65rem; }
+  .anim-box { padding: 0.45rem 0.45rem 0.85rem; border-radius: var(--radius-note); }
+  .anim-stage { border-radius: 10px; }
+  .anim-ctrl, .anim-say, .anim-caption { padding-inline: 0.35rem; }
+  .anim-time { display: none; }
+}
+
+/* ============================================================
    Graph DSL Figures (```graph blocks: graphs, digraphs, Hasse diagrams)
    ============================================================ */
 .graph-fig {

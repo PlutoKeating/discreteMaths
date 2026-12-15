@@ -77,3 +77,22 @@ test('graph DSL parses nodes, labels, colors, edge kinds, loops, and rejects dan
   const both = layoutGraph(parseGraphSpec('nodes: a(0,0) b(60,0)\nedges: a>b b>a'));
   assert.ok(both.edges.every((e) => e.bend !== 0), 'opposite directed edges must bend apart');
 });
+
+test('every ```anim block names an existing scene, and every scene is used by a card', () => {
+  const SCENES = path.join(process.cwd(), 'src/components/anim/scenes');
+  const files = fs.readdirSync(SCENES).filter((f) => f.endsWith('.jsx')).map((f) => f.replace(/\.jsx$/, ''));
+  const used = new Set();
+  for (const c of ALL_CARDS) {
+    for (const [, body] of read(c.id).matchAll(/```anim\n([\s\S]*?)```/g)) {
+      const id = body.trim().split('\n')[0].trim();
+      assert.ok(files.includes(id), `${c.id} uses unknown animation ${id}`);
+      used.add(id);
+    }
+  }
+  for (const f of files) {
+    assert.ok(used.has(f), `scene ${f} is not used by any card`);
+    const src = fs.readFileSync(path.join(SCENES, `${f}.jsx`), 'utf8');
+    assert.match(src, /export default \{[^}]*captions[^}]*Scene[^}]*\}/, `${f} must export { width, height, captions, Scene }`);
+  }
+  assert.ok(used.size > 0, 'cards should contain animations');
+});
