@@ -1,5 +1,7 @@
 # 离散数学学习空间（discreteMaths）
 
+[正式站点](https://discretemath.milanolibrary.plutokeating.beer/) · [期末冲刺](https://discretemath.milanolibrary.plutokeating.beer/Final/)
+
 以真实纯英文考卷（Midterm Test 01 / Test 02）为第一性原理构建的渐进式离散数学学习站点。每一门课都从零基础读者能懂的具体小问题出发，顺着攻克考卷真题的脉络水到渠成引出概念、交互实验与英文证明落笔示范，由 Cloudflare Workers 以静态资源形式发布。
 
 期末冲刺站 `/Final/` 面向考前还剩 3 小时、能集中精力约 2 小时的学生。25 张练习卡先讲概念和规则，再用小例子演示换条件后如何判断。100 分钟内每卡做一道主练，另外 18 道加练按需选做。最后 20 分钟用纸笔闭卷完成 10 道混合题。其余 60 分钟留给休息与考前准备。

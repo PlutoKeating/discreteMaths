@@ -6,6 +6,8 @@
 
 离散数学学习空间：以真实英文考卷为起点构建的渐进式学习站点，含交互实验与英文证明示范，由 Cloudflare Workers 以静态资源发布。
 
+正式站点为 [学习空间](https://discretemath.milanolibrary.plutokeating.beer/)，期末入口为 [Final](https://discretemath.milanolibrary.plutokeating.beer/Final/)。域名首段固定为 `discretemath`，不能从仓库名或 Worker 名推导。
+
 ## 命令
 
 - 安装：`npm ci`
@@ -122,7 +124,7 @@ git commit -m "<clear local commit message>"
 1. 在 `main` 完成本次修改，运行 `npm test` 和 `npm run build`，确认通过。
 2. 检查差异，按逻辑变更提交全部任务文件。用 `git status --porcelain` 确认工作区干净，保留已有用户工作，遵循第 3 节对无关文件和敏感文件的要求。
 3. 直接执行 `git push origin main`，由 Cloudflare Workers Builds 自动发布生产站点。
-4. 核对本地与远端提交一致，检查对应提交的 Workers Builds 结果和线上页面，再次确认工作区干净。汇报提交、部署和访问验证结果，明确说明未能验证的部分。
+4. 核对本地与远端提交一致，检查对应提交的 Workers Builds 结果，打开上述正式站点并核对本次修改的页面内容，再次确认工作区干净。汇报提交、部署和访问验证结果，明确说明未能验证的部分。
 
 ---
 
