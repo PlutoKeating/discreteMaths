@@ -1,94 +1,65 @@
-// 期末冲刺站的全部目录数据。每张考点卡对应 Final/cards/<id>.md。
-// level: 3 = 必考，2 = 常考，1 = 了解即可。
-
-export const LEVELS = {
-  3: { label: '必考', hint: '大题主干，先拿下' },
-  2: { label: '常考', hint: '小题或大题的一问' },
-  1: { label: '了解', hint: '出现概率低，最后看' },
-};
-
+// 顺序即学习路线。分钟数含纸笔练习和核对答案。
 export const MODULES = [
   {
-    id: 'logic',
-    code: 'L',
-    name: 'Logic 逻辑与证明',
-    chapters: 'Ch 1.1–1.6',
-    exam: '考证明',
-    signal: '期末提示写明 Logic → Proof：等价变形、带量词的推理、英文证明是主战场。',
+    id: 'logic', code: 'L', name: '逻辑与证明', exam: 'Test 01',
+    signal: '把英文条件写成式子，逐行说明为什么能推出结论。',
     cards: [
-      { id: 'l1', level: 3, title: '命题与条件句', sub: 'p→q 何时为假、necessary / sufficient、逆否命题' },
-      { id: 'l2', level: 3, title: '逻辑等价：不画真值表', sub: '等价律三板斧，不等价就给反例' },
-      { id: 'l3', level: 3, title: '量词：翻译、否定、判真假', sub: '∀ 配 →，∃ 配 ∧；嵌套量词看先后手' },
-      { id: 'l4', level: 3, title: '推理规则：结论能不能推出', sub: '逐行写理由的形式化证明与两大谬误' },
-      { id: 'l5', level: 3, title: '证明方法与英文模板', sub: '直接、逆否、反证、分情况、存在唯一、反例' },
+      { id: 'l3', minutes: 5, title: '量词翻译与真假', sub: 'Translate · giving justification' },
+      { id: 'l4', minutes: 5, title: '推理与反例', sub: 'Can the conclusion be drawn?' },
+      { id: 'l2', minutes: 5, title: '等价变形', sub: 'Equivalent · no truth tables' },
+      { id: 'l5', minutes: 7, title: '逆否与存在唯一', sub: 'Prove or disprove · unique' },
     ],
   },
   {
-    id: 'relation',
-    code: 'R',
-    name: 'Set / Function / Relation',
-    chapters: 'Ch 2.1–2.3, 9.1–9.6',
-    exam: '考证明 + 画图',
-    signal: '期末提示写明 Proof + Drawing：性质证明、有向图、矩阵、Hasse 图都要会画会写。',
+    id: 'relation', code: 'R', name: '集合、函数与关系', exam: 'Test 02',
+    signal: '用箭头读矩阵，写性质证明，画整除关系图。',
     cards: [
-      { id: 'r1', level: 2, title: '集合：记号、运算与恒等式证明', sub: '∈ 与 ⊆、幂集、笛卡尔积、双向包含证明' },
-      { id: 'r2', level: 3, title: '函数：单射、满射、双射', sub: '复合、值域、限制定义域改造成双射' },
-      { id: 'r3', level: 3, title: '关系的表示与运算', sub: '有向图、0-1 矩阵、逆、补、复合、幂' },
-      { id: 'r4', level: 3, title: '关系的六种性质', sub: '列表、文字、公式、矩阵、图五种给法怎么判' },
-      { id: 'r5', level: 3, title: '闭包', sub: '自反、对称、传递闭包与 Warshall 算法' },
-      { id: 'r6', level: 3, title: '关系证明题', sub: 'Prove or disprove 的固定写法' },
-      { id: 'r7', level: 3, title: '等价关系、等价类、划分', sub: '三步证明，类与划分互相转换' },
-      { id: 'r8', level: 3, title: '偏序与 Hasse 图', sub: '画图、极大极小、上下界、全序、格、字典序' },
+      { id: 'r2', minutes: 5, title: '函数运算与双射', sub: 'Range · one-to-one correspondence' },
+      { id: 'r3', minutes: 4, title: '关系矩阵与复合', sub: 'Inverse · complement · composition' },
+      { id: 'r5', minutes: 4, title: '对称与传递闭包', sub: 'Symmetric closure · transitive closure' },
+      { id: 'r4', minutes: 5, title: '关系性质判断', sub: 'Function · equivalence relation · partial order' },
+      { id: 'r6', minutes: 3, title: '证明交集的对称性', sub: 'Prove or disprove · symmetric' },
+      { id: 'r8', minutes: 7, title: '整除与 Hasse 图', sub: 'Bounds · total order · lattice' },
     ],
   },
   {
-    id: 'counting',
-    code: 'C',
-    name: 'Counting 计数',
-    chapters: 'Ch 6.1–6.3, 6.5, 8.1',
-    exam: '考隔板法 + 递推关系',
-    signal: '期末提示写明 Bar + Object 与 Recurrence Relation：老师点名的两类题，隔板法与递推建模要练到能直接写。',
+    id: 'counting', code: 'C', name: '计数与递推', exam: 'Tutorial 07',
+    signal: '先练隔板法和递推初值，再辨认排列、组合与保底数量。',
     cards: [
-      { id: 'c1', level: 2, title: '计数基本原理', sub: '乘法、加法、容斥、除法与补集法' },
-      { id: 'c2', level: 2, title: '排列、组合与恒等式证明', sub: 'P(n,r)、C(n,r)、组合证明与代数证明' },
-      { id: 'c3', level: 3, title: '隔板法 Bar + Object', sub: '可重复选取、方程整数解、带约束变形、重复元素排列' },
-      { id: 'c4', level: 2, title: '物体放进盒子', sub: '物体与盒子是否可区分的四种情形' },
-      { id: 'c5', level: 2, title: '鸽巢原理', sub: '至少取几个才能保证、存在性说明' },
-      { id: 'c6', level: 3, title: '递推关系建模', sub: '按开头分类，写递推式、初值、算到指定项' },
+      { id: 'c3', minutes: 5, title: '隔板法与装盒', sub: 'Bar + Object · labeled · at most one' },
+      { id: 'c6', minutes: 7, title: '递推与初值', sub: 'Recurrence relation · initial conditions' },
+      { id: 'c1', minutes: 3, title: '至少一次与圆桌', sub: 'At least one · rotation' },
+      { id: 'c2', minutes: 3, title: '选位置与组合证明', sub: 'Bit string · combinatorial proof' },
+      { id: 'c4', minutes: 3, title: '重复排列与相邻限制', sub: 'Exactly · consecutive' },
+      { id: 'c5', minutes: 4, title: '鸽巢原理', sub: 'Guarantee · divisible by' },
     ],
   },
   {
-    id: 'graph',
-    code: 'G',
-    name: 'Graph 图论',
-    chapters: 'Ch 10.1–10.5, 10.7, 10.8',
-    exam: '不考证明',
-    signal: '期末提示写明 No proof：考判断、计算、画图、构造，理由一两句话说清即可。',
+    id: 'graph', code: 'G', name: '图论', exam: 'Tutorial 08–09',
+    signal: '从度数开始，练习判图、画图、走回路和求色数。',
     cards: [
-      { id: 'g1', level: 3, title: '图的类型、度数与握手定理', sub: '五类图、度序列、能不能画出来' },
-      { id: 'g2', level: 3, title: '特殊图与二部图', sub: 'Kₙ、Cₙ、Wₙ、Qₙ、完全二部图、补图、树' },
-      { id: 'g3', level: 2, title: '路径、回路与连通性', sub: 'path、simple、circuit、连通分量、强弱连通' },
-      { id: 'g4', level: 3, title: '图同构', sub: '不同构找不变量，同构写出对应 f' },
-      { id: 'g5', level: 3, title: '欧拉通路与欧拉回路', sub: '数奇度顶点，再把回路走出来' },
-      { id: 'g6', level: 3, title: '哈密顿通路与哈密顿回路', sub: 'Dirac、Ore 与「不存在」的四种理由' },
-      { id: 'g7', level: 3, title: '平面图', sub: '欧拉公式 r = e − v + 2、K₅ 与 K₃,₃、同胚' },
-      { id: 'g8', level: 3, title: '图着色', sub: '色数的上下界夹逼、排考试时间表' },
+      { id: 'g1', minutes: 3, title: '图的类型与度数', sub: 'Degree · loop · pendant' },
+      { id: 'g2', minutes: 4, title: '特殊图与二部图', sub: 'Draw · bipartite · complement' },
+      { id: 'g3', minutes: 2, title: '逐边判断路径', sub: 'Path · simple · circuit' },
+      { id: 'g4', minutes: 3, title: '判同构与写映射', sub: 'Isomorphic · isomorphism' },
+      { id: 'g5', minutes: 3, title: '欧拉走遍每条边', sub: 'Euler path · Euler circuit' },
+      { id: 'g6', minutes: 4, title: '哈密顿走遍每个点', sub: 'Hamilton circuit · Dirac · Ore' },
+      { id: 'g7', minutes: 4, title: '平面图与区域数', sub: 'Planar · regions · homeomorphic' },
+      { id: 'g8', minutes: 2, title: '求最少颜色', sub: 'Chromatic number' },
     ],
   },
   {
-    id: 'kit',
-    code: 'K',
-    name: '考前速查',
-    chapters: '全卷',
-    exam: '考场直接用',
-    signal: '把全课压成两页：英文答题句式与公式结论。考前一晚只看这里。',
+    id: 'kit', code: 'K', name: '闭卷自测', exam: '10 道混合题',
+    signal: '用纸笔独立作答，再核对步骤，找出最该回看的题。',
     cards: [
-      { id: 'k1', level: 3, title: '英文答题句式库', sub: '证明、判断、说明理由的现成句子' },
-      { id: 'k2', level: 3, title: '公式与结论一页纸', sub: '四个模块所有要背的东西' },
+      { id: 'k1', minutes: 20, title: '十题限时自测', sub: '15 分钟作答 · 5 分钟核对' },
     ],
   },
 ];
 
-export const ALL_CARDS = MODULES.flatMap((m) => m.cards.map((c) => ({ ...c, moduleId: m.id, moduleName: m.name, code: m.code })));
+export const ALL_CARDS = MODULES.flatMap((m) => m.cards.map((c, i) => ({
+  ...c, moduleId: m.id, moduleName: m.name, code: m.code + (i + 1),
+})));
 
-export const STORAGE_KEY = 'dismath.final.v1';
+export const minutesOf = (cards) => cards.reduce((sum, c) => sum + c.minutes, 0);
+export const STORAGE_KEY = 'dismath.final.v2';

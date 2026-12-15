@@ -23,9 +23,9 @@ const CHAPTERS = [
   {
     num: '03',
     href: '/Counting/',
-    link: '/Final/#/c1',
+    link: '/Final/#/c3',
     title: '计数与递推：不把所有方案一个个列出来，怎么算准到底有多少种？',
-    examScope: '覆盖 Ch6.1–6.3, 6.5, 8.1 · 期末考隔板法与递推',
+    examScope: '按 Tutorial 07 练习 · 25 分钟',
     ready: true,
     tag: '期末卡片',
     desc: '乘法与加法原理、排列组合、隔板法、物体入盒、鸽巢原理、递推关系建模，共 6 张考点卡，收在期末冲刺站里。',
@@ -36,10 +36,10 @@ const CHAPTERS = [
     href: '/Graph/',
     link: '/Final/#/g1',
     title: '图论：只关心谁和谁相连时，怎样判断连通、同构、一笔画与最少染色？',
-    examScope: '覆盖 Ch10.1–10.5, 10.7, 10.8 · 期末不考证明',
+    examScope: '按 Tutorial 08–09 练习 · 25 分钟',
     ready: true,
     tag: '期末卡片',
-    desc: '握手定理、特殊图与二部图、连通性、同构、欧拉与哈密顿回路、平面图、着色，共 8 张考点卡，收在期末冲刺站里。',
+    desc: '握手定理、特殊图与二部图、路径、同构、欧拉与哈密顿回路、平面图、着色，共 8 张考点卡，收在期末冲刺站里。',
     cta: '看图论 8 张卡 ↗',
   },
 ];
@@ -61,8 +61,8 @@ export default function Home() {
       <a className="final-banner" href="/Final/">
         <span>
           <span className="final-banner-tag">期末冲刺</span>
-          <strong>四个模块、29 张考点卡：每类题怎么考、固定解法、英文标准答案、扣分点</strong>
-          <span className="final-banner-sub">Logic 考证明 · Set / Function / Relation 考证明与画图 · Counting 考隔板法与递推 · Graph 不考证明</span>
+          <strong>100 分钟练英文题，20 分钟闭卷自测</strong>
+          <span className="final-banner-sub">逻辑证明 · 函数与关系 · 计数与递推 · 图论 · 十题自测</span>
         </span>
         <span className="course-card-cta">进入期末冲刺 ↗</span>
       </a>

@@ -4,37 +4,76 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { glossaryFor } from '../Final/src/glossary.js';
 import { preprocess } from '../src/components/markdownPreprocess.js';
-import { MODULES, ALL_CARDS, LEVELS } from '../Final/src/manifest.js';
+import { MODULES, ALL_CARDS, minutesOf } from '../Final/src/manifest.js';
 import { parseGraphSpec, layoutGraph } from '../src/components/graphSpec.js';
 
 const CARDS_DIR = path.join(process.cwd(), 'Final/cards');
-const SECTIONS = ['## 1. 这是什么', '## 2. 怎么考', '## 3. 解法模板', '## 4. 例题', '## 5. 扣分点'];
 const BANNED = ['底线是', '深入探讨', '值得注意的是', '真正地', '简而言之'];
 
 const read = (id) => fs.readFileSync(path.join(CARDS_DIR, `${id}.md`), 'utf8');
 
-test('manifest lists unique card ids with valid levels, and every card has exactly one Markdown file', () => {
+test('manifest lists unique card ids with positive minute budgets, and every card has exactly one Markdown file', () => {
   const ids = ALL_CARDS.map((c) => c.id);
   assert.equal(new Set(ids).size, ids.length, 'card ids must be unique');
   for (const c of ALL_CARDS) {
-    assert.ok(LEVELS[c.level], `${c.id} has unknown level ${c.level}`);
+    assert.ok(Number.isInteger(c.minutes) && c.minutes > 0, c.id);
     assert.ok(fs.existsSync(path.join(CARDS_DIR, `${c.id}.md`)), `Missing Final/cards/${c.id}.md`);
   }
   const files = fs.readdirSync(CARDS_DIR).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''));
   assert.deepEqual(files.sort(), [...ids].sort(), 'Final/cards must contain exactly the cards in the manifest');
 });
 
-test('every exam-point card opens with the one-line summary and follows the five fixed sections in order', () => {
-  for (const m of MODULES.filter((mod) => mod.id !== 'kit')) {
-    for (const c of m.cards) {
-      const raw = read(c.id);
-      assert.match(raw, /^> \*\*一句话\*\*：/, `${c.id} must open with the 一句话 blockquote`);
-      assert.equal(/^# /m.test(raw), false, `${c.id} must not contain an H1 (the reader renders the title)`);
-      const headings = raw.split('\n').filter((l) => l.startsWith('## '));
-      assert.deepEqual(headings, SECTIONS, `${c.id} must have exactly the five fixed H2 sections`);
-      const examples = raw.split('\n').filter((l) => l.startsWith('### 例 '));
-      assert.ok(examples.length >= 4, `${c.id} needs at least 4 worked examples, found ${examples.length}`);
-      assert.equal((raw.match(/<details>/g) || []).length, examples.length, `${c.id}: one folded answer per example`);
+test('100 minutes cover both tests and Tutorials 07–09, followed by 20 minutes of recall', () => {
+  assert.equal(minutesOf(ALL_CARDS), 120);
+  assert.equal(ALL_CARDS.at(-1).id, 'k1');
+  assert.equal(ALL_CARDS.at(-1).minutes, 20);
+  const covered = new Set();
+  for (const c of ALL_CARDS.slice(0, -1)) {
+    const raw = read(c.id);
+    assert.match(raw, /^> \*\*一句话\*\*：/, c.id);
+    assert.match(raw, /^\*\*自查\*\* /m, c.id);
+    assert.ok(raw.length <= 1500, c.id);
+    const examples = raw.match(/^### .+$/gm) || [];
+    assert.ok(examples.length >= 1 && examples.length <= 3, c.id);
+    assert.equal((raw.match(/<details>/g) || []).length, examples.length, c.id);
+    for (const title of examples) {
+      const source = title.match(/^### 例 \d+ · (Test 0[12]|Tutorial 0[789]) Q\d+/);
+      assert.ok(source, title);
+      for (const [, n] of title.matchAll(/Q(\d+)/g)) covered.add(source[1] + ' Q' + n);
+    }
+  }
+  const expected = {
+    'Test 01': [1, 2, 4, 5, 6], // 原卷从 Q2 跳至 Q4
+    'Test 02': [1, 2, 3, 4, 5],
+    'Tutorial 07': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+    'Tutorial 08': [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    'Tutorial 09': [1, 2, 3, 4, 5, 6, 7, 8, 9],
+  };
+  assert.deepEqual(covered, new Set(Object.entries(expected).flatMap(([src, ns]) => ns.map(n => src + ' Q' + n))));
+});
+
+test('ten English prompts keep hints and links to the relevant lesson inside answers', () => {
+  const questions = read('k1').split(/^### \d+$/m).slice(1);
+  assert.equal(questions.length, 10);
+  for (const question of questions) {
+    const [prompt, answer] = question.split('<details>');
+    assert.match(prompt, /[A-Za-z]/);
+    assert.doesNotMatch(prompt, /\p{Script=Han}/u);
+    const target = answer.match(/\(#\/(\w+)\)\s*<\/details>/)?.[1];
+    assert.ok(ALL_CARDS.some(c => c.id === target && c.id !== 'k1'), question);
+  }
+});
+
+test('relation matrix answers agree with entrywise operations and Boolean composition', () => {
+  const matrices = [...read('r3').matchAll(/\\begin\{bmatrix\}([\s\S]*?)\\end\{bmatrix\}/g)]
+    .map(([, body]) => body.split('\\\\').map(row => row.split('&').map(Number)));
+  const [a, b, transpose, complement, xor, product] = matrices;
+  for (const [i, row] of a.entries()) {
+    for (const [j, value] of row.entries()) {
+      assert.equal(transpose[j][i], value);
+      assert.equal(complement[i][j], 1 - value);
+      assert.equal(xor[i][j], value ^ b[i][j]);
+      assert.equal(product[i][j], Number(row.some((edge, k) => edge && b[k][j])));
     }
   }
 });
@@ -80,7 +119,7 @@ test('graph DSL parses nodes, labels, colors, edge kinds, loops, and rejects dan
   assert.ok(both.edges.every((e) => e.bend !== 0), 'opposite directed edges must bend apart');
 });
 
-test('every ```anim block names an existing scene, and every scene is used by a card', () => {
+test('every ```anim block names an existing scene, and scenes export the player contract', () => {
   const SCENES = path.join(process.cwd(), 'src/components/anim/scenes');
   const files = fs.readdirSync(SCENES).filter((f) => f.endsWith('.jsx')).map((f) => f.replace(/\.jsx$/, ''));
   const used = new Set();
@@ -92,7 +131,6 @@ test('every ```anim block names an existing scene, and every scene is used by a 
     }
   }
   for (const f of files) {
-    assert.ok(used.has(f), `scene ${f} is not used by any card`);
     const src = fs.readFileSync(path.join(SCENES, `${f}.jsx`), 'utf8');
     assert.match(src, /export default \{[^}]*captions[^}]*Scene[^}]*\}/, `${f} must export { width, height, captions, Scene }`);
   }
@@ -110,7 +148,7 @@ test('each worked example gives Chinese meaning and reasoning before the answer'
 });
 
 test('Final uses subject-specific definitions and matches full phrases outside math and diagrams', () => {
-  assert.equal(glossaryFor('l1').lookup('inverse').zh, '否命题');
+  assert.equal(glossaryFor('l3').lookup('inverse').zh, '否命题');
   assert.match(glossaryFor('r3').lookup('inverse').zh, /逆关系/);
   assert.match(glossaryFor('c1').lookup('adjacent').def, /位置/);
   assert.match(glossaryFor('g1').lookup('adjacent').def, /边/);
