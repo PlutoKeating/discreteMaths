@@ -174,6 +174,11 @@ test('Final uses subject-specific definitions and matches full phrases outside m
   assert.match(glossaryFor('r3').lookup('inverse').zh, /逆关系/);
   assert.match(glossaryFor('c1').lookup('adjacent').def, /位置/);
   assert.match(glossaryFor('g1').lookup('adjacent').def, /边/);
+  const order = glossaryFor('r8');
+  assert.equal(order.lookup('incomparable').zh, '不可比的');
+  assert.match(order.lookup('join').def, /最小上界/);
+  assert.match(order.lookup('meet').def, /最大下界/);
+  assert.equal(glossaryFor('g6').lookup('join').zh, '连接');
   const graph = glossaryFor('g5');
   const raw = '$graph$\n\n```graph\nnodes: a(0,0)\n```';
   const text = preprocess('Find an Euler circuit.\n' + raw, graph.patterns);
