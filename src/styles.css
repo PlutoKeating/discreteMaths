@@ -1673,3 +1673,18 @@ button { cursor: pointer; }
 .anim-cell .anim-fig { margin: 0; }
 .anim-cell .anim-box { max-width: 36rem; margin-inline: auto; }
 .final-article .md .anim-cell .anim-say { margin: 0.65rem 0 0; min-height: 3.4em; }
+
+@media (max-width: 520px) {
+  .final-article .md table:has(th:nth-child(4)):has(.anim-toggle) {
+    display: block;
+    thead { position: absolute; clip-path: inset(50%); }
+    tbody { display: block; }
+    tr { display: grid; grid-template-columns: 1fr auto; border-top: 1px solid var(--line); }
+    tr:first-child { border-top: 0; }
+    td { grid-column: 1; border: 0; padding: 0 0.65rem 0.25rem; }
+    td:first-child { position: static; box-shadow: none; padding-top: 0.55rem; }
+    td:nth-child(3) { padding-bottom: 0.55rem; }
+    td.anim-toggle { grid-column: 2; grid-row: 1 / 4; width: auto; align-self: center; }
+    td.anim-cell { grid-column: 1 / -1; width: auto; min-width: 0; padding: 0.35rem; }
+  }
+}

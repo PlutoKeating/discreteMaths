@@ -194,12 +194,18 @@ test('each relation operation opens a distinct playable matrix scene', async () 
   const { createServer } = await import('vite');
   const vite = await createServer({ configFile: false, server: { middlewareMode: true, hmr: false, watch: null } });
   try {
-    const { variants } = await vite.ssrLoadModule('/src/components/anim/scenes/r3-matrix.jsx');
-    const names = Array.from(read('r3').matchAll(/data-anim="r3-matrix" data-variant="(\w+)"/g), m => m[1]);
-    assert.deepEqual(names, ['inverse', 'complement', 'union', 'intersection', 'difference', 'xor']);
-    for (const name of names) {
-      assert.equal(typeof variants[name].Scene, 'function');
-      assert.ok(variants[name].captions.length > 0);
+    for (const [card, scene, expected] of [
+      ['r3', 'r3-matrix', ['inverse', 'complement', 'union', 'intersection', 'difference', 'xor']],
+      ['r5', 'r5-closure', ['reflexive', 'symmetric', 'transitive']],
+    ]) {
+      const { variants } = await vite.ssrLoadModule(`/src/components/anim/scenes/${scene}.jsx`);
+      const rows = Array.from(read(card).matchAll(/data-anim="([^"]+)" data-variant="(\w+)"/g));
+      assert.deepEqual(rows.map(m => m[2]), expected);
+      for (const [, id, name] of rows) {
+        assert.equal(id, scene);
+        assert.equal(typeof variants[name].Scene, 'function');
+        assert.ok(variants[name].captions.length > 0);
+      }
     }
   } finally {
     await vite.close();

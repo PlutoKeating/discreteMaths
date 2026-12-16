@@ -29,40 +29,74 @@ function Matrix({ x, title, values, focus, tint = C.blue, reveal, children }) {
   );
 }
 
-function Unary({ inverse }) {
+function Complement() {
   const t = useTime();
-  const move = glide(t, 1.6, 2.2);
-  const focus = i => inverse ? Number(i === 1 || i === 2) : glide(t, 0.6 + i * 1.2, 0.5) - glide(t, 1.65 + i * 1.2, 0.5);
+  const focus = i => glide(t, 0.6 + i * 1.2, 0.5) - glide(t, 1.65 + i * 1.2, 0.5);
   return (
     <Stage width={width} height={height}>
       <Matrix x={134} title="R" values={R} focus={focus} />
       <Arrow x1={230} y1={116} x2={330} y2={116} width={3} />
-      <Matrix x={426} title={inverse ? 'R⁻¹' : 'R̅'} focus={focus} tint={C.yellow}>
-        {R.map((v, i) => {
-          if (!inverse) return <Roll key={i} x={dx(i)} y={dy(i)} from={v} to={1 - v}
-            p={glide(t, 0.95 + i * 1.2, 0.7)} size={36} weight={550} />;
-          const j = 2 * (i % 2) + Math.floor(i / 2);
-          const crossing = Math.sin(Math.PI * move);
-          const arc = (j - i) * 13 * crossing;
-          return <Txt key={i} x={mix(dx(i), dx(j), move) + arc} y={mix(dy(i), dy(j), move) + arc}
-            size={36 - 8 * crossing} weight={550} opacity={i === j ? 1 - 0.78 * crossing : 1}
-            color={i === j ? C.gray : C.inkBlue}>{v}</Txt>;
-        })}
+      <Matrix x={426} title="R̅" focus={focus} tint={C.yellow}>
+        {R.map((v, i) => <Roll key={i} x={dx(i)} y={dy(i)} from={v} to={1 - v}
+          p={glide(t, 0.95 + i * 1.2, 0.7)} size={36} weight={550} />)}
       </Matrix>
-      <Txt x={280} y={216} size={25}>{inverse ? '右上 ↔ 左下' : '0 → 1       ·       1 → 0'}</Txt>
+      <Txt x={280} y={216} size={25}>0 → 1 · 1 → 0</Txt>
     </Stage>
   );
 }
 
+// 三对镜像格的值都不同，便于跟踪每一次交换。
+const A = [0, 1, 0, 0, 0, 1, 1, 0, 1];
+const pairs = [[1, 3], [2, 6], [5, 7]];
 const captions = [
-  { dur: 1.6, text: '沿主对角线看，左上的 0 和右下的 1 留在原位。' },
-  { dur: 2.2, text: '右上的 1 移到左下，左下的 0 同时移到右上。' },
-  { dur: 2.2, text: '原来有 1 → 2，转置后就有 2 → 1。自环 2 → 2 保留。' },
+  { dur: 2, text: '看这个三阶矩阵。主对角线上的 0、0、1 保持原位。' },
+  ...pairs.map(([i, j]) => ({
+    dur: 2, text: `第 ${Math.floor(i / 3) + 1} 行第 ${i % 3 + 1} 列的 ${A[i]} 和镜像位置的 ${A[j]} 交换。`,
+  })),
+  { dur: 2, text: '对照两边，原矩阵的每一行都变成了逆关系矩阵的同一列。' },
 ];
+const col = i => (i % 3 - 1) * 58;
+const row = i => (Math.floor(i / 3) - 1) * 58;
+const transposeHeight = 282;
+
 function Scene() {
-  return <Unary inverse />;
+  const t = useTime();
+  const crossing = Math.sin(Math.PI * glide(t, 4.3, 1.4));
+  const focus = i => {
+    const k = pairs.findIndex(pair => pair.includes(i));
+    if (k < 0) return 1 - glide(t, 1.7, 0.4);
+    return glide(t, 2 + k * 2, 0.3) - glide(t, 3.75 + k * 2, 0.3);
+  };
+  return (
+    <Stage width={width} height={transposeHeight}>
+      <Arrow x1={253} y1={137} x2={307} y2={137} width={3} />
+      {[false, true].map(right => (
+        <g key={String(right)} transform={`translate(${right ? 425 : 135} 137)`}>
+          <Txt x={0} y={-111} size={29}>{right ? 'R⁻¹' : 'R'}</Txt>
+          <path d="M-84 -89 H-95 V89 H-84 M84 -89 H95 V89 H84" fill="none" stroke={C.text} strokeWidth={3} />
+          {A.map((v, i) => (
+            <g key={i} transform={`translate(${col(i)} ${row(i)})`}>
+              <Box x={-26} y={-26} w={52} h={52} fill={blend(C.surface, right ? C.yellow : C.blue, focus(i))} />
+              {(!right || i % 4 === 0) && <Txt x={0} y={0} size={34}>{v}</Txt>}
+            </g>
+          ))}
+          {right && pairs.map(([a, b], k) => {
+            const p = glide(t, 2.3 + 2 * k, 1.4);
+            return [a, b].map((i, side) => {
+              const arc = (side ? -1 : 1) * (k === 1 ? 33 : 13) * Math.sin(Math.PI * p);
+              return <g key={i} transform={`translate(${mix(col(i), row(i), p) + arc} ${mix(row(i), col(i), p) + arc})`}>
+                <circle r={18} fill={C.yellow} opacity={focus(i)} />
+                <Txt x={0} y={0} size={32} weight={550} opacity={k === 1 ? 1 : 1 - 0.8 * crossing}>{A[i]}</Txt>
+              </g>;
+            });
+          })}
+        </g>
+      ))}
+      <Txt x={280} y={256} size={25}>第 i 行第 j 列 ↔ 第 j 行第 i 列</Txt>
+    </Stage>
+  );
 }
-export default { width, height, captions, Scene };
+export default { width, height: transposeHeight, captions, Scene };
 
 function binary(symbol, rule, calculate) {
   const result = R.map((v, i) => calculate(v, S[i]));
@@ -92,9 +126,9 @@ function binary(symbol, rule, calculate) {
 }
 
 export const variants = {
-  inverse: { width, height, captions, Scene },
+  inverse: { width, height: transposeHeight, captions, Scene },
   complement: {
-    width, height, Scene: Unary,
+    width, height, Scene: Complement,
     captions: [
       { dur: 3, text: '位置不动。第一行的 0 变成 1，1 变成 0。' },
       { dur: 4, text: '第二行也逐格翻转。右下角的 1 变成 0，自环消失。' },
