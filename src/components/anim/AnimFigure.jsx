@@ -9,7 +9,7 @@ export function parseAnim(source) {
   return { id: id.trim(), caption: rest.join(' ').trim() };
 }
 
-export default function AnimFigure({ source, renderTerms }) {
+export default function AnimFigure({ source, renderTerms, variant }) {
   const { id, caption } = parseAnim(source);
   const load = SCENES[`./scenes/${id}.jsx`];
   const [loaded, setLoaded] = useState(null);
@@ -18,12 +18,12 @@ export default function AnimFigure({ source, renderTerms }) {
     if (!load) return undefined;
     let alive = true;
     Promise.all([import('./AnimPlayer.jsx'), load()]).then(([player, mod]) => {
-      if (alive) setLoaded({ AnimPlayer: player.default, scene: mod.default });
+      if (alive) setLoaded({ AnimPlayer: player.default, scene: variant ? mod.variants[variant] : mod.default });
     });
     return () => {
       alive = false;
     };
-  }, [load]);
+  }, [load, variant]);
 
   if (!load) return <pre className="graph-error">未知动画：{id}</pre>;
   return (

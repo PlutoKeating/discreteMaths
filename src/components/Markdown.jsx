@@ -21,8 +21,35 @@ const katexOptions = {
   },
 };
 
+function TableRow({ node, children, ...props }) {
+  const [open, setOpen] = React.useState(false);
+  const marker = node.children.at(-1)?.children?.[0];
+  const id = marker?.properties?.dataAnim;
+  if (!id) return <tr {...props}>{children}</tr>;
+
+  const cells = React.Children.toArray(children);
+  const label = marker.children[0].value;
+  return (
+    <>
+      <tr {...props}>
+        {cells.slice(0, -1)}
+        <td className="anim-toggle">
+          <button type="button" className="anim-btn" aria-expanded={open}
+            aria-label={open ? `收起${label}演示` : `演示${label}`} onClick={() => setOpen(!open)}>
+            {open ? '收起' : '▶'}
+          </button>
+        </td>
+      </tr>
+      {open && <tr><td className="anim-cell" colSpan={cells.length}>
+        <AnimFigure source={id} variant={marker.properties.dataVariant} />
+      </td></tr>}
+    </>
+  );
+}
+
 function makeComponents(lookup, renderTerms) {
   return {
+    tr: TableRow,
     table: ({ node, ...props }) => <div className="tbl"><table {...props} /></div>,
     abbr: ({ node, children, ...props }) => {
       const key = props['data-term'];

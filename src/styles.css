@@ -1661,3 +1661,15 @@ button { cursor: pointer; }
 .study-link > a { position: absolute; inset: 0; border-radius: inherit; }
 .study-link .term { position: relative; }
 .term:focus-visible, .study-link > a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.final-article .md table:has(.anim-toggle) tr > :last-child {
+  min-width: 0;
+  width: 1%;
+  padding-inline: 0.45rem;
+  vertical-align: middle;
+}
+.final-article .md table:has(.anim-toggle) th:last-child { text-align: center; }
+.anim-toggle .anim-btn { width: 3.2rem; padding: 0; font-size: 0.8rem; color: var(--ink-blue); }
+.anim-cell .anim-fig { margin: 0; }
+.anim-cell .anim-box { max-width: 36rem; margin-inline: auto; }
+.final-article .md .anim-cell .anim-say { margin: 0.65rem 0 0; min-height: 3.4em; }

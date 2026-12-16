@@ -189,3 +189,19 @@ test('Final uses subject-specific definitions and matches full phrases outside m
     }
   }
 });
+
+test('each relation operation opens a distinct playable matrix scene', async () => {
+  const { createServer } = await import('vite');
+  const vite = await createServer({ configFile: false, server: { middlewareMode: true, hmr: false, watch: null } });
+  try {
+    const { variants } = await vite.ssrLoadModule('/src/components/anim/scenes/r3-matrix.jsx');
+    const names = Array.from(read('r3').matchAll(/data-anim="r3-matrix" data-variant="(\w+)"/g), m => m[1]);
+    assert.deepEqual(names, ['inverse', 'complement', 'union', 'intersection', 'difference', 'xor']);
+    for (const name of names) {
+      assert.equal(typeof variants[name].Scene, 'function');
+      assert.ok(variants[name].captions.length > 0);
+    }
+  } finally {
+    await vite.close();
+  }
+});
