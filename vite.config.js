@@ -7,6 +7,8 @@ import { resolve } from 'node:path';
 // 构建产物保持目录结构（dist/Logic-and-Proof/index.html、dist/Relation/index.html、dist/Final/index.html），Cloudflare 以子路径访问。
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // 播放器和场景必须共用同一份帧上下文，避免懒加载时分两轮预构建。
+  optimizeDeps: { include: ['remotion', '@remotion/player'] },
   build: {
     outDir: 'dist',
     emptyOutDir: true,
