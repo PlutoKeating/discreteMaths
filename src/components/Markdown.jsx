@@ -47,8 +47,23 @@ function TableRow({ node, children, ...props }) {
   );
 }
 
+function Demo({ node, children, ...props }) {
+  const [open, setOpen] = React.useState(false);
+  const id = props['data-demo'];
+  if (!id) return <div {...props}>{children}</div>;
+  return (
+    <div className="inline-demo">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span aria-hidden="true">{open ? '▾' : '▶'}</span>{children}
+      </button>
+      {open && <AnimFigure source={id} variant={props['data-variant']} />}
+    </div>
+  );
+}
+
 function makeComponents(lookup, renderTerms) {
   return {
+    div: Demo,
     tr: TableRow,
     table: ({ node, ...props }) => <div className="tbl"><table {...props} /></div>,
     abbr: ({ node, children, ...props }) => {

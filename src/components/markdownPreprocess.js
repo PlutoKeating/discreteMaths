@@ -8,7 +8,7 @@ export function autolink(src, patterns) {
     keep.push(m);
     return `\u0000${keep.length - 1}\u0000`;
   };
-  let s = src.replace(/```[\s\S]*?```|`[^`\n]+`|\$\$[\s\S]*?\$\$|\$[^$\n]+?\$|<[^>\n]+>|\[\[[^\]]+\]\]/g, stash);
+  let s = src.replace(/```[\s\S]*?```|`[^`\n]+`|\$\$[\s\S]*?\$\$|\$[^$\n]+?\$|<div data-demo=[^>]+>[^<]*<\/div>|<[^>\n]+>|\[\[[^\]]+\]\]/g, stash);
   for (const p of patterns) {
     const re = new RegExp(`(?<![A-Za-z0-9_\\-\u0000])(${esc(p)})(?![A-Za-z0-9_\\-])`, 'gi');
     s = s.replace(re, (m) => stash(`[[${p}|${m}]]`));

@@ -192,7 +192,7 @@ test('Final uses subject-specific definitions and matches full phrases outside m
 
 test('each relation operation opens a distinct playable matrix scene', async () => {
   const { createServer } = await import('vite');
-  const vite = await createServer({ configFile: false, server: { middlewareMode: true, hmr: false, watch: null } });
+  const vite = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false, watch: null } });
   try {
     for (const [card, scene, expected] of [
       ['r3', 'r3-matrix', ['inverse', 'complement', 'union', 'intersection', 'difference', 'xor']],
@@ -207,6 +207,30 @@ test('each relation operation opens a distinct playable matrix scene', async () 
         assert.ok(variants[name].captions.length > 0);
       }
     }
+    for (const { id } of MODULES.find(m => m.id === 'relation').cards) {
+      const source = preprocess(read(id), glossaryFor(id).patterns);
+      const demos = [...source.matchAll(/data-(?:anim|demo)="([^"]+)"(?: data-variant="([^"]+)")?>(.*?)<\//g)];
+      assert.ok(demos.length > 0, id);
+      for (const [, scene, variant, label] of demos) {
+        assert.ok(!label.includes('<abbr'), 'Demo labels cannot contain glossary buttons');
+        const mod = await vite.ssrLoadModule(`/src/components/anim/scenes/${scene}.jsx`);
+        const animation = variant ? mod.variants[variant] : mod.default;
+        assert.equal(typeof animation?.Scene, 'function', `${id}: ${scene} ${variant}`);
+        assert.ok(animation.captions.every(s => s.text && s.dur > 0));
+      }
+    }
+    const { variants } = await vite.ssrLoadModule('/src/components/anim/scenes/r5-methods.jsx');
+    const rows = step => step.right.map(r => r.join(''));
+    const closure = ['0111', '0011', '0001', '0000'];
+    assert.deepEqual(variants.warshall.captions.map(rows), [
+      ['0100', '0010', '0001', '0000'],
+      ['0110', '0010', '0001', '0000'],
+      closure, closure,
+    ]);
+    assert.deepEqual(rows(variants.powers.captions.at(-1)), closure);
+    assert.deepEqual(rows(variants.exam.captions.at(-1)), ['111', '111', '111']);
+    assert.deepEqual(rows(variants.symmetric.captions.at(-1)), ['111', '101', '111']);
+    assert.deepEqual(rows(variants.equivalence.captions.at(-1)), ['1110', '1110', '1110', '0001']);
   } finally {
     await vite.close();
   }
