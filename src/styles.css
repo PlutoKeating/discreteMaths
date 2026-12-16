@@ -1715,3 +1715,27 @@ button { cursor: pointer; }
 }
 .inline-demo > button:hover > span:first-child { background: var(--ink-blue); color: var(--surface); }
 .inline-demo .anim-fig { margin: 0.35rem auto 1rem; max-width: 36rem; }
+
+.graph-sample { display: block; width: 7rem; margin: 0 auto 0.25rem; }
+.graph-sample path { stroke: var(--text); stroke-width: 2.3; fill: none; }
+.graph-sample .extra { stroke: var(--alert); }
+.graph-sample circle { fill: var(--ink-blue); stroke: var(--paper); stroke-width: 1.2; }
+.graph-sample .accent { fill: var(--alert); }
+.final-article .md table:has(.graph-sample) {
+  td { vertical-align: middle; }
+  :is(td, th):nth-child(2) { text-align: center; white-space: nowrap; }
+}
+@media (max-width: 650px) {
+  .final-article .md table:has(.graph-sample) {
+    display: block;
+    thead { position: absolute; clip-path: inset(50%); }
+    tbody { display: block; }
+    tr { display: grid; grid-template-columns: 38% 1fr; padding: 0.65rem 0; border-top: 1px solid var(--line); }
+    tr:first-child { border-top: 0; }
+    td { padding: 0.2rem 0.45rem; border: none; }
+    td:first-child { grid-column: 1 / -1; position: static; box-shadow: none; font-weight: 550; }
+    td:nth-child(2) { grid-row: 2 / 4; align-self: center; font-size: 0.78rem; }
+    td:last-child { color: var(--ink-blue); }
+    .graph-sample { max-width: 100%; }
+  }
+}

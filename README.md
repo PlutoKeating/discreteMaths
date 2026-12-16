@@ -103,5 +103,6 @@ npm run preview      # 本地预览生产构建产物
 4. 需要动画时写 ```` ```anim ```` 代码块：第一行是 `src/components/anim/scenes/` 下的文件名（不带 `.jsx`），其余行是图注。场景按 `kit.jsx` 文件头的约定写成连贯动作：状态变化靠移动、变形和渐变完成，不做幻灯片式的翻页。
    表格内的演示沿用同一播放器。见 [关系矩阵与复合](Final/cards/r3.md)，末列用 `<span data-anim="r3-matrix" data-variant="union">并</span>` 指定场景和运算，点击后在该行下方展开。[三种闭包](Final/cards/r5.md) 的演示同步显示新线路和矩阵中新增的 1。
    R1–R6 在概念、算法和标准答案旁用 `<div data-demo="r5-methods" data-variant="warshall">逐轮选中转点</div>` 按需展开演示。省略 `data-variant` 使用默认场景。矩阵演示共用 `src/components/anim/relationMatrix.jsx`，每轮保留输入和输出，拖动时按当前帧还原。
+   [G2 的典型图示](Final/cards/g2.md) 在表格单元格中使用带顶点和边的内联 SVG，配合 `graph-sample` 样式在窄屏显示为左图右文。
 5. 期末词表在 `Final/src/terms.js`，同义写法用 `|` 分隔。`Final/src/glossary.js` 合并两门课程的词表，按卡片选择同名词释义，优先匹配完整短语。公式与绘图指令保留原样。
 6. 运行 `npm test && npm run build`。
