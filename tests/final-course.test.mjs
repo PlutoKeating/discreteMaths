@@ -235,3 +235,18 @@ test('each relation operation opens a distinct playable matrix scene', async () 
     await vite.close();
   }
 });
+
+test('G2 Q4 joins two cubes with all eight matching edges', async () => {
+  const { createServer } = await import('vite');
+  const vite = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false, watch: null } });
+  try {
+    const { EDGES } = await vite.ssrLoadModule('/src/components/anim/scenes/g2-qn.jsx');
+    assert.equal(EDGES.length, 32);
+    for (let v = 0; v < 16; v++) {
+      const neighbors = EDGES.flatMap(([a,b]) => a === v ? [b] : b === v ? [a] : []);
+      assert.deepEqual(new Set(neighbors), new Set([v ^ 1, v ^ 2, v ^ 4, v ^ 8]));
+    }
+  } finally {
+    await vite.close();
+  }
+});
